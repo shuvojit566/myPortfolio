@@ -255,6 +255,27 @@
       fill: var(--accent);
       transition: fill 0.25s ease;
     }
+
+    .contact-form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+      outline: none;
+    }
+    .contact-form-status {
+      min-height: 1.5rem;
+    }
+    .contact-form-status[data-state="warning"] {
+      color: #fde68a;
+    }
+    .contact-form-status[data-state="success"] {
+      color: #86efac;
+    }
+    .contact-form-status[data-state="error"] {
+      color: #fca5a5;
+    }
+    .contact-form-status[data-state="pending"] {
+      color: #bae6fd;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-yellow-400 selection:text-zinc-950">
@@ -1118,6 +1139,15 @@
               <span>Connect on LinkedIn</span>
             </a>
 
+            <a href="mailto:shuvojitnew24@gmail.com"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-zinc-700 bg-zinc-900 px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-accent active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <span>Email me</span>
+            </a>
+
             <button id="copy-contact-btn" type="button"
               class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-accent active:scale-95 sm:text-sm">
               <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1128,6 +1158,47 @@
             </button>
           </div>
 
+          <form id="visitor-message-form" action="https://api.web3forms.com/submit" method="POST"
+            class="mx-auto mt-10 max-w-2xl rounded-2xl border border-zinc-800/90 bg-[#09090B]/70 p-5 text-left shadow-2xl backdrop-blur-md sm:p-7">
+            <!-- Web3Forms access key configured for shuvojitnew24@gmail.com. -->
+            <input type="hidden" name="access_key" value="a4d180da-0056-4267-991f-02526ba482b0">
+            <div class="mb-6">
+              <p class="mb-2 font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">Direct message</p>
+              <h3 class="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">Send me a message</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">Leave your details and I’ll get back to you by email.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="visitor-name" class="mb-2 block text-sm font-medium text-zinc-200">Name <span class="text-accent" aria-hidden="true">*</span></label>
+                <input id="visitor-name" name="name" type="text" autocomplete="name" required
+                  class="contact-form-control w-full rounded-xl border border-zinc-700/80 bg-zinc-950/80 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 transition"
+                  placeholder="Your name">
+              </div>
+              <div>
+                <label for="visitor-email" class="mb-2 block text-sm font-medium text-zinc-200">Email <span class="text-accent" aria-hidden="true">*</span></label>
+                <input id="visitor-email" name="email" type="email" autocomplete="email" required
+                  class="contact-form-control w-full rounded-xl border border-zinc-700/80 bg-zinc-950/80 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 transition"
+                  placeholder="you@example.com">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="visitor-message" class="mb-2 block text-sm font-medium text-zinc-200">Message <span class="text-accent" aria-hidden="true">*</span></label>
+                <textarea id="visitor-message" name="message" rows="5" required
+                  class="contact-form-control w-full resize-y rounded-xl border border-zinc-700/80 bg-zinc-950/80 px-4 py-3 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 transition"
+                  placeholder="What would you like to discuss?"></textarea>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button id="visitor-message-submit" type="submit"
+                class="bg-accent accent-glow inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition hover:opacity-95 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60">
+                <span id="visitor-message-submit-text">Send message</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p id="visitor-message-status" class="contact-form-status text-sm" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </form>
+
           <!-- Location & Social Metadata -->
           <div class="mt-8 flex flex-wrap items-center justify-center gap-4 border-t border-zinc-800/80 pt-6 font-mono text-xs text-zinc-400">
             <a href="https://github.com/shuvojit566" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
@@ -1136,6 +1207,10 @@
             <span class="text-zinc-700">•</span>
             <a href="https://www.linkedin.com/in/shuvojitbiswas2001" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
               LinkedIn: linkedin.com/in/shuvojitbiswas2001
+            </a>
+            <span class="text-zinc-700">•</span>
+            <a href="mailto:shuvojitnew24@gmail.com" class="hover:text-accent transition">
+              Email: shuvojitnew24@gmail.com
             </a>
             <span class="text-zinc-700">•</span>
             <span>Krishnanagar, West Bengal, India</span>
@@ -1656,6 +1731,58 @@
           }
           document.body.removeChild(tempInput);
         });
+      }
+
+      const visitorMessageForm = document.getElementById('visitor-message-form');
+      const visitorMessageStatus = document.getElementById('visitor-message-status');
+      const visitorMessageSubmit = document.getElementById('visitor-message-submit');
+      const visitorMessageSubmitText = document.getElementById('visitor-message-submit-text');
+      const placeholderAccessKey = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+
+      if (visitorMessageForm && visitorMessageStatus && visitorMessageSubmit && visitorMessageSubmitText) {
+        visitorMessageForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const accessKey = visitorMessageForm.querySelector('input[name="access_key"]');
+
+          if (!accessKey || accessKey.value.trim() === placeholderAccessKey) {
+            visitorMessageStatus.dataset.state = 'warning';
+            visitorMessageStatus.textContent = 'Replace the placeholder with a Web3Forms access key generated for shuvojitnew24@gmail.com before sending live messages.';
+            return;
+          }
+
+          visitorMessageSubmit.disabled = true;
+          visitorMessageForm.setAttribute('aria-busy', 'true');
+          visitorMessageSubmitText.textContent = 'Sending...';
+          visitorMessageStatus.dataset.state = 'pending';
+          visitorMessageStatus.textContent = 'Sending your message...';
+
+          try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              body: new FormData(visitorMessageForm)
+            });
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true) {
+              throw new Error(result.message || 'The message service could not accept your message.');
+            }
+
+            visitorMessageForm.reset();
+            visitorMessageStatus.dataset.state = 'success';
+            visitorMessageStatus.textContent = 'Thanks for reaching out! Your message has been sent.';
+          } catch (error) {
+            console.error('Web3Forms message submission failed:', error);
+            visitorMessageStatus.dataset.state = 'error';
+            const reason = error instanceof Error ? ` ${error.message}` : '';
+            visitorMessageStatus.textContent = `Sorry, your message could not be sent.${reason} Please try again later.`;
+          } finally {
+            visitorMessageSubmit.disabled = false;
+            visitorMessageForm.setAttribute('aria-busy', 'false');
+            visitorMessageSubmitText.textContent = 'Send message';
+          }
+        });
+      } else {
+        console.error('Visitor message form is missing required controls.');
       }
 
       /* ---------------------------------------------------------
