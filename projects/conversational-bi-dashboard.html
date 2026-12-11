@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hackathon business intelligence dashboard prototype with natural-language queries, Recharts visualizations, and Socket.IO updates.">
+  <title>Conversational AI BI Dashboard — Shuvojit Biswas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project-pages.css">
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Shuvojit Biswas — return to portfolio"><span class="brand-mark">SB</span><span class="brand-copy"><strong>Shuvojit Biswas</strong><span>FULL-STACK • ANDROID • IoT</span></span></a><a class="header-link" href="../index.html#projects">← All projects</a></div></header>
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span>/</span><span>Featured builds</span></nav>
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">PROJECT 05 — AI + ANALYTICS</p>
+        <h1>Conversational AI BI Dashboard</h1>
+        <p class="project-lead">A hackathon prototype for asking business-intelligence questions in natural language and exploring the results through interactive charts and real-time updates.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the build ↓</a><a class="button button-secondary" href="#technology">Tech stack</a></div>
+      </div>
+      <div class="visual-panel">
+        <svg class="project-illustration" viewBox="0 0 640 420" role="img" aria-labelledby="bi-title bi-desc">
+          <title id="bi-title">Conversational analytics dashboard illustration</title>
+          <desc id="bi-desc">A natural-language question panel connects to an analytics dashboard containing a chart and data summary.</desc>
+          <rect x="38" y="71" width="228" height="278" rx="18" fill="#111318" stroke="#52525B" stroke-width="2"/>
+          <text x="64" y="108" fill="#A1A1AA" font-size="12" font-family="JetBrains Mono">ASK YOUR DATA</text>
+          <rect x="57" y="130" width="190" height="78" rx="12" fill="#18181B" stroke="#3F3F46"/>
+          <circle cx="78" cy="153" r="6" fill="#FACC15"/>
+          <path d="M94 151 H220 M94 166 H207 M94 181 H189" stroke="#A1A1AA" stroke-width="3" stroke-linecap="round"/>
+          <rect x="57" y="229" width="190" height="93" rx="12" fill="#09090B" stroke="#3F3F46"/>
+          <text x="75" y="255" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">NATURAL LANGUAGE</text>
+          <path d="M75 274 H219 M75 290 H198" stroke="#52525B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M274 210 H330" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 8"/>
+          <circle cx="303" cy="210" r="22" fill="#38BDF8" opacity=".12"/>
+          <path d="M294 210 H312 M303 201 V219" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+          <rect x="344" y="71" width="258" height="278" rx="18" fill="#111318" stroke="#71717A" stroke-width="2"/>
+          <path d="M344 116 H602" stroke="#3F3F46" stroke-width="2"/>
+          <circle cx="367" cy="94" r="5" fill="#FACC15"/><circle cx="386" cy="94" r="5" fill="#52525B"/><circle cx="405" cy="94" r="5" fill="#52525B"/>
+          <rect x="366" y="137" width="213" height="72" rx="10" fill="#18181B" stroke="#3F3F46"/>
+          <text x="383" y="162" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">BUSINESS SUMMARY</text>
+          <path d="M383 181 H555 M383 194 H516" stroke="#52525B" stroke-width="3" stroke-linecap="round"/>
+          <rect x="366" y="224" width="213" height="101" rx="10" fill="#18181B" stroke="#3F3F46"/>
+          <path d="M390 301 H557" stroke="#52525B" stroke-width="2"/>
+          <path d="M396 286 L425 275 L454 284 L483 254 L512 266 L544 239" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="544" cy="239" r="5" fill="#FACC15"/>
+          <text x="473" y="345" fill="#71717A" font-size="10" font-family="JetBrains Mono" text-anchor="middle">INTERACTIVE CHARTS • LIVE UPDATES</text>
+        </svg>
+        <span class="visual-caption">Dashboard illustration • representative interface</span>
+      </div>
+    </section>
+    <section class="project-facts" aria-label="Project overview">
+      <div class="fact-card"><span class="fact-label">Project format</span><strong>Hackathon prototype</strong></div>
+      <div class="fact-card"><span class="fact-label">Query experience</span><strong>Natural-language BI</strong></div>
+      <div class="fact-card"><span class="fact-label">Live communication</span><strong>Socket.IO updates</strong></div>
+    </section>
+    <section class="detail-section" id="overview">
+      <div class="section-heading"><p class="section-kicker">01 // Overview</p><h2>Ask questions. Explore the results.</h2><p>This conversational analytics prototype lets users ask business-intelligence questions in natural language. Interactive Recharts visualizations present the results, while Socket.IO supports real-time updates. The hackathon build combines a React interface, charting, live communication, and an LLM API.</p></div>
+    </section>
+    <section class="detail-section">
+      <div class="section-heading"><p class="section-kicker">02 // Experience</p><h2>A conversational route into analytics.</h2></div>
+      <div class="content-grid">
+        <article class="content-card"><span class="step-number">PART_01</span><h3>Ask naturally</h3><p>The dashboard accepts natural-language business intelligence questions instead of limiting the experience to static charts.</p></article>
+        <article class="content-card"><span class="step-number">PART_02</span><h3>Explore visually</h3><p>Interactive Recharts visualizations provide a visual way to inspect the dashboard’s analytics.</p></article>
+        <article class="content-card"><span class="step-number">PART_03</span><h3>Update live</h3><p>Socket.IO is used for real-time updates within the prototype.</p></article>
+      </div>
+    </section>
+    <section class="detail-section detail-lower-grid" id="technology">
+      <div class="content-card"><p class="section-kicker">03 // Highlights</p><h2>Built to make business data easier to explore.</h2><ul class="feature-list"><li>Natural-language business intelligence queries.</li><li>Interactive chart visualizations with Recharts.</li><li>Real-time updates using Socket.IO.</li><li>React-based hackathon prototype using an LLM API.</li></ul></div>
+      <div class="content-card"><p class="section-kicker">04 // Technology</p><h2>Built with</h2><div class="tech-list"><span class="tech-pill">React</span><span class="tech-pill">Recharts</span><span class="tech-pill">Socket.IO</span><span class="tech-pill">LLM API</span></div></div>
+    </section>
+    <footer class="site-footer"><span>SHUVOJIT BISWAS • PROJECT 05</span><a href="../index.html#projects">← Return to all projects</a></footer>
+  </main>
+  <script src="project-pages.js"></script>
+</body>
+</html>

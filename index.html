@@ -350,7 +350,7 @@
             <span class="figma-handle bl"></span>
             <span class="figma-handle br"></span>
             <span class="absolute -top-5 left-0 bg-[#38BDF8] px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-950">
-              H1 • SpaceGrotesk_800
+             
             </span>
             <h1 data-type-text="DEVELOPER" class="font-display text-5xl font-extrabold tracking-tighter text-white sm:text-7xl md:text-8xl leading-none">
               DEVELOPER
@@ -642,7 +642,7 @@
     </section>
 
     <!-- =========================================================
-         SECTION 3: THINGS I'VE SHIPPED (6 PROJECT CARDS)
+         SECTION 3: THINGS I'VE SHIPPED (7 PROJECT CARDS)
          ========================================================= -->
     <section id="projects" data-build-section="projects" class="border-t border-zinc-800/80 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -666,11 +666,12 @@
           </a>
         </div>
 
-        <!-- 3-Column Responsive Grid of 6 Project Cards -->
+        <!-- 3-Column Responsive Grid of 7 Project Cards -->
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           
           <!-- Project 1: HYBRID WATER LEVEL & PUMP CONTROL -->
           <article data-build-node data-wf-label="Card_01 • LoRa_Water" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/water-level-control.html" aria-label="View project details: Hybrid Water Level and Pump Control" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
               <!-- Custom SVG Schematic: Ultrasonic + LoRa + Pump Relay -->
               <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
@@ -717,11 +718,14 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">SX1278 LoRa</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Jetpack Compose</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Firebase</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
           </article>
 
           <!-- Project 2: COMMERCIAL INVENTORY & BILLING SYSTEM -->
           <article data-build-node data-wf-label="Card_02 • FullStack_ERP" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/inventory-billing-system.html" aria-label="View project details: Commercial Inventory and Billing System" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
               <!-- Custom SVG Schematic: ERP Dashboard + Ledger + Invoice -->
               <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
@@ -767,34 +771,19 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Node.js</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Express</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MongoDB</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
           </article>
 
           <!-- Project 3: RFID SMART ATTENDANCE SYSTEM -->
           <article data-build-node data-wf-label="Card_03 • RFID_Cloud" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/rfid-attendance-system.html" aria-label="View project details: RFID Smart Attendance System" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
-              <!-- Custom SVG Schematic: RFID Card + MFRC522 + Cloud Sheet -->
-              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
-                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- RFID Tag -->
-                  <rect x="22" y="30" width="54" height="36" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
-                  <rect x="30" y="42" width="12" height="10" rx="2" class="svg-accent-fill"/>
-                  <path d="M52 41 C56 45 56 51 52 55" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M58 37 C64 43 64 53 58 59" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
-                  <!-- ESP32 Reader -->
-                  <rect x="108" y="26" width="64" height="58" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
-                  <rect x="118" y="35" width="44" height="18" rx="2" stroke="#71717A" stroke-width="1.2"/>
-                  <text x="140" y="47" text-anchor="middle" class="svg-accent-fill" font-family="JetBrains Mono" font-size="7.5" font-weight="700">UID: OK</text>
-                  <text x="140" y="71" text-anchor="middle" fill="#F4F4F5" font-family="JetBrains Mono" font-size="7.5">MFRC522</text>
-                  <line x1="76" y1="48" x2="108" y2="48" stroke="#71717A" stroke-width="1.5" stroke-dasharray="3 3"/>
-                  <!-- Sheets Grid -->
-                  <rect x="200" y="26" width="58" height="58" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
-                  <line x1="200" y1="42" x2="258" y2="42" stroke="#3F3F46" stroke-width="1.3"/>
-                  <line x1="200" y1="58" x2="258" y2="58" stroke="#3F3F46" stroke-width="1.3"/>
-                  <line x1="224" y1="26" x2="224" y2="84" stroke="#3F3F46" stroke-width="1.3"/>
-                  <circle cx="241" cy="50" r="3" class="svg-accent-fill"/>
-                  <line x1="172" y1="55" x2="200" y2="55" class="svg-accent" stroke-width="1.6"/>
-                </svg>
+              <div class="mb-4 grid grid-cols-3 gap-1.5 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-1.5">
+                <img src="attendanceSystemPic.jpg" alt="Attendance system enclosure with OLED display" class="h-24 w-full rounded-md object-cover" loading="lazy">
+                <img src="attendanceSystemPic1.jpg" alt="Attendance system RFID reader and ESP32 hardware" class="h-24 w-full rounded-md object-cover" loading="lazy">
+                <img src="attendanceSystemApp.jpg" alt="Attendance system app and hardware setup" class="h-24 w-full rounded-md object-cover" loading="lazy">
               </div>
 
               <div class="mb-2.5 flex items-center justify-between">
@@ -817,11 +806,14 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MFRC522</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">OLED I2C</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Apps Script</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
           </article>
 
           <!-- Project 4: EARTHQUAKE DETECTION & ALERT SYSTEM -->
           <article data-build-node data-wf-label="Card_04 • Seismic_IoT" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/earthquake-alert-system.html" aria-label="View project details: Earthquake Detection and Alert System" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
               <!-- Hackathon photos -->
               <div class="mb-4 grid grid-cols-2 gap-2 overflow-hidden rounded-xl">
@@ -865,11 +857,14 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MPU6050</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Servo &amp; Relay</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Blynk IoT</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
           </article>
 
           <!-- Project 5: CONVERSATIONAL AI BI DASHBOARD -->
           <article data-build-node data-wf-label="Card_05 • AI_BI_Dash" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/conversational-bi-dashboard.html" aria-label="View project details: Conversational AI Business Intelligence Dashboard" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
               <!-- Custom SVG Schematic: NLP Prompt + Recharts Node Graph -->
               <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
@@ -911,11 +906,14 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Recharts</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Socket.IO</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">LLM API</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
           </article>
 
           <!-- Project 6: CUSTOM 24S SMART BMS & EV PACKS -->
           <article data-build-node data-wf-label="Card_06 • EV_Power" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/smart-bms-ev-packs.html" aria-label="View project details: Custom 24S Smart BMS and EV Packs" class="flex h-full flex-col justify-between text-inherit no-underline">
             <div>
               <!-- Custom SVG Schematic: 24S Cell Array + Smart BMS + BLDC Motor -->
               <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
@@ -957,7 +955,36 @@
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Smart BMS</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">BLDC EV</span>
               <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Telemetry</span>
+              <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
             </div>
+            </a>
+          </article>
+
+          <!-- Project 7: 3D DESIGN & PRINTING -->
+          <article data-build-node data-wf-label="Card_07 • 3D_Design_Printing" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <a href="projects/3d-design-printing.html" aria-label="View project details: 3D Design and Printing" class="flex h-full flex-col justify-between text-inherit no-underline">
+              <div>
+                <div class="mb-4 grid grid-cols-3 gap-1.5 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-1.5">
+                  <img src="3d%20design%20pic1.jpeg" alt="CATIA V5 model of a supported curved mechanical part" class="h-24 w-full rounded-md object-cover" loading="lazy">
+                  <img src="3d%20design%20pic%202.png" alt="CATIA V5 model of a mechanical link with two circular ends" class="h-24 w-full rounded-md object-cover" loading="lazy">
+                  <img src="3d%20design%20pic%203.png" alt="CATIA V5 model of a mechanical bracket with circular openings" class="h-24 w-full rounded-md object-cover" loading="lazy">
+                </div>
+                <div class="mb-2.5 flex items-center justify-between">
+                  <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">3D Design &amp; Printing</span>
+                  <span class="font-mono text-[11px] text-zinc-500">CATIA V5 • CAD</span>
+                </div>
+                <h3 class="font-display text-lg font-bold tracking-tight text-white">MECHANICAL 3D DESIGN &amp; PRINTING</h3>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                  Mechanical part modeling in CATIA V5, with selected CAD work and 3D design and printing in the project gallery.
+                </p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+                <span class="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">CATIA V5</span>
+                <span class="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">3D CAD</span>
+                <span class="rounded border border-zinc-800 bg-zinc-900 px-2 py-0.5">3D Printing</span>
+                <span class="ml-auto self-center text-[10px] font-bold tracking-wider text-accent">VIEW DETAILS ↗</span>
+              </div>
+            </a>
           </article>
 
         </div>
@@ -1031,6 +1058,7 @@
             </div>
             <div class="flex flex-wrap gap-2.5">
               <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">CATIA V5 (3D CAD)</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">3D Design &amp; Printing</span>
               <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Figma / UI-UX</span>
               <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">PlatformIO</span>
               <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Android Studio</span>

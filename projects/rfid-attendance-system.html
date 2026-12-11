@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESP32 and MFRC522 RFID attendance system with OLED feedback, NTP time sync, and Google Sheets logging.">
+  <title>RFID Smart Attendance System — Shuvojit Biswas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project-pages.css">
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Shuvojit Biswas — return to portfolio"><span class="brand-mark">SB</span><span class="brand-copy"><strong>Shuvojit Biswas</strong><span>FULL-STACK • ANDROID • IoT</span></span></a><a class="header-link" href="../index.html#projects">← All projects</a></div></header>
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span>/</span><span>Featured builds</span></nav>
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">PROJECT 03 — EMBEDDED + CLOUD</p>
+        <h1>RFID Smart Attendance System</h1>
+        <p class="project-lead">An ESP32-based RFID attendance build that reads cards, displays feedback, keeps time in sync, and logs subject-wise attendance to Google Sheets.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the build ↓</a><a class="button button-secondary" href="#gallery">Project photos</a></div>
+      </div>
+      <div class="visual-panel" id="gallery">
+        <div class="photo-gallery" aria-label="RFID attendance system photos">
+          <figure class="gallery-featured">
+            <img src="../attendanceSystemPic.jpg" alt="RFID attendance system enclosure with OLED display prompting the user to scan a card" fetchpriority="high">
+            <figcaption>Enclosure and OLED scan prompt</figcaption>
+          </figure>
+          <figure>
+            <img src="../attendanceSystemPic1.jpg" alt="MFRC522 RFID reader, ESP32 board, OLED, and connected wiring" loading="lazy">
+            <figcaption>Reader, controller, and display</figcaption>
+          </figure>
+          <figure>
+            <img src="../attendanceSystemApp.jpg" alt="RFID attendance app shown beside the project hardware and development laptop" loading="lazy">
+            <figcaption>App and working prototype</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="project-facts" aria-label="Project overview">
+      <div class="fact-card"><span class="fact-label">Project focus</span><strong>RFID attendance logging</strong></div>
+      <div class="fact-card"><span class="fact-label">Reader &amp; controller</span><strong>MFRC522 + ESP32</strong></div>
+      <div class="fact-card"><span class="fact-label">Logging destination</span><strong>Google Sheets via Apps Script</strong></div>
+    </section>
+    <section class="detail-section" id="overview">
+      <div class="section-heading"><p class="section-kicker">01 // Overview</p><h2>A card scan becomes a timestamped attendance record.</h2><p>The ESP32 reads RFID cards through an MFRC522 module and provides local feedback on an OLED display. NTP time synchronization supplies the time context, and Apps Script automates subject-wise logging to Google Sheets.</p></div>
+    </section>
+    <section class="detail-section">
+      <div class="section-heading"><p class="section-kicker">02 // Data flow</p><h2>From RFID tag to cloud spreadsheet.</h2></div>
+      <div class="content-grid">
+        <article class="content-card"><span class="step-number">STEP_01</span><h3>Read the tag</h3><p>The MFRC522 RFID reader scans a card and works with the ESP32 to read its identifier.</p></article>
+        <article class="content-card"><span class="step-number">STEP_02</span><h3>Show &amp; timestamp</h3><p>An OLED provides device-side feedback, while NTP time synchronization supplies the time source.</p></article>
+        <article class="content-card"><span class="step-number">STEP_03</span><h3>Log attendance</h3><p>Apps Script sends records to Google Sheets for automated subject-wise attendance logging.</p></article>
+      </div>
+    </section>
+    <section class="detail-section detail-lower-grid" id="technology">
+      <div class="content-card"><p class="section-kicker">03 // Highlights</p><h2>Hardware and logging in one flow.</h2><ul class="feature-list"><li>ESP32 controller and MFRC522 RFID reader.</li><li>OLED display for device-side feedback.</li><li>NTP time synchronization.</li><li>Automated subject-wise Google Sheets logging through Apps Script.</li></ul></div>
+      <div class="content-card"><p class="section-kicker">04 // Technology</p><h2>Built with</h2><div class="tech-list"><span class="tech-pill">ESP32</span><span class="tech-pill">MFRC522</span><span class="tech-pill">SPI</span><span class="tech-pill">OLED I2C</span><span class="tech-pill">NTP</span><span class="tech-pill">Apps Script</span><span class="tech-pill">Google Sheets</span></div></div>
+    </section>
+    <footer class="site-footer"><span>SHUVOJIT BISWAS • PROJECT 03</span><a href="../index.html#projects">← Return to all projects</a></footer>
+  </main>
+  <script src="project-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESP32 and MPU6050 earthquake detection prototype with physical alerts and live web/Blynk telemetry.">
+  <title>Earthquake Detection &amp; Alert System — Shuvojit Biswas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project-pages.css">
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Shuvojit Biswas — return to portfolio"><span class="brand-mark">SB</span><span class="brand-copy"><strong>Shuvojit Biswas</strong><span>FULL-STACK • ANDROID • IoT</span></span></a><a class="header-link" href="../index.html#projects">← All projects</a></div></header>
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span>/</span><span>Featured builds</span></nav>
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">PROJECT 04 — SAFETY HARDWARE</p>
+        <h1>Earthquake Detection &amp; Alert System</h1>
+        <p class="project-lead">An ESP32-based seismic sensing prototype combining real-time MPU6050 readings, physical alert actions, and live web/Blynk telemetry.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the build ↓</a><a class="button button-secondary" href="#gallery">Project photos</a></div>
+      </div>
+      <div class="visual-panel">
+        <div class="photo-gallery" id="gallery" aria-label="Earthquake system project photographs">
+          <figure class="gallery-featured"><img src="../hackathonPic3.jpeg" alt="Presenting the earthquake detection system and award at the hackathon" fetchpriority="high"><figcaption>Project presentation</figcaption></figure>
+          <figure><img src="../hackathonPic1.jpeg" alt="Hackathon appreciation trophy"><figcaption>Hackathon recognition</figcaption></figure>
+          <figure><img src="../hackathonPic2.jpeg" alt="Earthquake project demonstration setup"><figcaption>Demonstration setup</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="project-facts" aria-label="Project overview">
+      <div class="fact-card"><span class="fact-label">Project focus</span><strong>Real-time seismic sensing</strong></div>
+      <div class="fact-card"><span class="fact-label">Sensor &amp; controller</span><strong>MPU6050 + ESP32</strong></div>
+      <div class="fact-card"><span class="fact-label">Alerts &amp; telemetry</span><strong>Physical responses + Blynk</strong></div>
+    </section>
+    <section class="detail-section" id="overview">
+      <div class="section-heading"><p class="section-kicker">01 // Overview</p><h2>Sensing, response, and visibility.</h2><p>This safety-hardware project uses an MPU6050 for real-time seismic sensing with an ESP32. The prototype brings together a servo door release, relay-based mains cutoff, and siren alert, with live web/Blynk telemetry for remote visibility. The photos show the project presentation and demonstration setup.</p></div>
+    </section>
+    <section class="detail-section">
+      <div class="section-heading"><p class="section-kicker">02 // System response</p><h2>A connected hardware alert prototype.</h2></div>
+      <div class="content-grid">
+        <article class="content-card"><span class="step-number">STAGE_01</span><h3>Sense movement</h3><p>The MPU6050 supplies the seismic readings to the ESP32 for real-time sensing.</p></article>
+        <article class="content-card"><span class="step-number">STAGE_02</span><h3>Trigger responses</h3><p>The build combines a servo door release, a relay for mains cutoff, and a siren alert.</p></article>
+        <article class="content-card"><span class="step-number">STAGE_03</span><h3>View telemetry</h3><p>Live web and Blynk telemetry provide a connected view of the hardware project.</p></article>
+      </div>
+    </section>
+    <section class="detail-section detail-lower-grid" id="technology">
+      <div class="content-card"><p class="section-kicker">03 // Project elements</p><h2>Hardware and monitoring.</h2><ul class="feature-list"><li>MPU6050 seismic sensing with an ESP32.</li><li>Servo-based door-release mechanism.</li><li>Relay-based mains cutoff and siren alert.</li><li>Live web/Blynk telemetry.</li><li>Demonstrated as a prototype project at a hackathon.</li></ul></div>
+      <div class="content-card"><p class="section-kicker">04 // Technology</p><h2>Built with</h2><div class="tech-list"><span class="tech-pill">ESP32</span><span class="tech-pill">MPU6050</span><span class="tech-pill">Servo</span><span class="tech-pill">Relay</span><span class="tech-pill">Siren</span><span class="tech-pill">Blynk IoT</span></div></div>
+    </section>
+    <footer class="site-footer"><span>SHUVOJIT BISWAS • PROJECT 04</span><a href="../index.html#projects">← Return to all projects</a></footer>
+  </main>
+  <script src="project-pages.js"></script>
+</body>
+</html>

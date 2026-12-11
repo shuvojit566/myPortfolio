@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Role-based inventory and billing ERP for an e-rickshaw dealership, with partial payment tracking, invoices, and revenue analytics.">
+  <title>Commercial Inventory &amp; Billing System — Shuvojit Biswas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project-pages.css">
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Shuvojit Biswas — return to portfolio"><span class="brand-mark">SB</span><span class="brand-copy"><strong>Shuvojit Biswas</strong><span>FULL-STACK • ANDROID • IoT</span></span></a><a class="header-link" href="../index.html#projects">← All projects</a></div></header>
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span>/</span><span>Featured builds</span></nav>
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">PROJECT 02 — FULL-STACK WEB</p>
+        <h1>Commercial Inventory &amp; Billing System</h1>
+        <p class="project-lead">A role-based ERP for an e-rickshaw dealership, bringing inventory, billing, partial payments, printable invoices, and daily revenue analytics into one workflow.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the build ↓</a><a class="button button-secondary" href="#technology">Tech stack</a></div>
+      </div>
+      <div class="visual-panel">
+        <svg class="project-illustration" viewBox="0 0 640 420" role="img" aria-labelledby="erp-title erp-desc">
+          <title id="erp-title">Inventory and billing ERP illustration</title>
+          <desc id="erp-desc">A dashboard with inventory and daily revenue charts alongside a printable invoice and payment ledger.</desc>
+          <defs><linearGradient id="erp-bar" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#38BDF8" stop-opacity=".35"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+          <rect x="43" y="66" width="372" height="275" rx="18" fill="#111318" stroke="#52525B" stroke-width="2"/>
+          <path d="M43 112 H415" stroke="#3F3F46" stroke-width="2"/>
+          <circle cx="68" cy="89" r="5" fill="#FACC15"/><circle cx="87" cy="89" r="5" fill="#52525B"/><circle cx="106" cy="89" r="5" fill="#52525B"/>
+          <rect x="66" y="134" width="151" height="74" rx="12" fill="#18181B" stroke="#3F3F46"/>
+          <text x="84" y="160" fill="#A1A1AA" font-size="12" font-family="JetBrains Mono">INVENTORY</text>
+          <text x="84" y="190" fill="#F4F4F5" font-size="25" font-weight="700" font-family="Space Grotesk">STOCK</text>
+          <rect x="231" y="134" width="160" height="74" rx="12" fill="#18181B" stroke="#3F3F46"/>
+          <text x="249" y="160" fill="#A1A1AA" font-size="12" font-family="JetBrains Mono">DAILY REVENUE</text>
+          <path d="M251 190 L275 178 L298 183 L324 157 L348 166 L370 146" fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M66 303 H391" stroke="#3F3F46" stroke-width="2"/>
+          <rect x="83" y="258" width="22" height="45" rx="4" fill="url(#erp-bar)"/><rect x="120" y="238" width="22" height="65" rx="4" fill="url(#erp-bar)"/><rect x="157" y="249" width="22" height="54" rx="4" fill="url(#erp-bar)"/><rect x="194" y="220" width="22" height="83" rx="4" fill="url(#erp-bar)"/><rect x="231" y="233" width="22" height="70" rx="4" fill="url(#erp-bar)"/><rect x="268" y="215" width="22" height="88" rx="4" fill="url(#erp-bar)"/>
+          <rect x="371" y="224" width="23" height="23" rx="6" fill="#FACC15"/><path d="M377 235 L382 240 L390 230" fill="none" stroke="#09090B" stroke-width="2"/>
+          <rect x="444" y="93" width="154" height="247" rx="16" fill="#18181B" stroke="#71717A" stroke-width="2"/>
+          <text x="466" y="127" fill="#F4F4F5" font-size="16" font-weight="700" font-family="JetBrains Mono">INVOICE</text>
+          <path d="M466 146 H574" stroke="#FACC15" stroke-width="3"/>
+          <path d="M466 169 H572 M466 185 H548 M466 201 H567" stroke="#52525B" stroke-width="3" stroke-linecap="round"/>
+          <rect x="466" y="225" width="110" height="38" rx="7" fill="#111318" stroke="#3F3F46"/>
+          <text x="476" y="240" fill="#A1A1AA" font-size="9" font-family="JetBrains Mono">PAYMENT LEDGER</text>
+          <path d="M476 250 H550" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="466" y="279" width="72" height="22" rx="5" fill="#FACC15"/>
+          <text x="502" y="294" fill="#09090B" font-size="9" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">PRINT</text>
+        </svg>
+        <span class="visual-caption">Dashboard illustration • representative workflow</span>
+      </div>
+    </section>
+    <section class="project-facts" aria-label="Project overview">
+      <div class="fact-card"><span class="fact-label">Project focus</span><strong>Dealership inventory &amp; billing</strong></div>
+      <div class="fact-card"><span class="fact-label">Access model</span><strong>Owner / Manager roles</strong></div>
+      <div class="fact-card"><span class="fact-label">Business views</span><strong>Invoices + daily revenue</strong></div>
+    </section>
+    <section class="detail-section" id="overview">
+      <div class="section-heading"><p class="section-kicker">01 // Overview</p><h2>Day-to-day dealership work, organized.</h2><p>This commercial ERP was built for an e-rickshaw dealership. Owner and Manager roles provide role-based access, while the system brings together inventory and billing tasks, tracks partial payments, supports printable invoices, and presents daily revenue analytics.</p></div>
+    </section>
+    <section class="detail-section">
+      <div class="section-heading"><p class="section-kicker">02 // Workflow</p><h2>Core work, from stock to sales records.</h2></div>
+      <div class="content-grid">
+        <article class="content-card"><span class="step-number">AREA_01</span><h3>Role-based access</h3><p>The application is organized around Owner and Manager roles for the dealership workflow.</p></article>
+        <article class="content-card"><span class="step-number">AREA_02</span><h3>Inventory &amp; billing</h3><p>Inventory management and billing are brought together for day-to-day dealership operations.</p></article>
+        <article class="content-card"><span class="step-number">AREA_03</span><h3>Payments &amp; reporting</h3><p>Partial payments, printable invoices, and daily revenue analytics support transaction follow-up and review.</p></article>
+      </div>
+    </section>
+    <section class="detail-section detail-lower-grid" id="technology">
+      <div class="content-card"><p class="section-kicker">03 // Highlights</p><h2>Built around practical business needs.</h2><ul class="feature-list"><li>Role-based Owner and Manager access.</li><li>Inventory and billing workflow for an e-rickshaw dealership.</li><li>Partial payment tracking and printable invoices.</li><li>Daily revenue analytics for business review.</li></ul></div>
+      <div class="content-card"><p class="section-kicker">04 // Technology</p><h2>Built with</h2><div class="tech-list"><span class="tech-pill">React.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express</span><span class="tech-pill">MongoDB</span><span class="tech-pill">MERN</span><span class="tech-pill">RBAC</span></div></div>
+    </section>
+    <footer class="site-footer"><span>SHUVOJIT BISWAS • PROJECT 02</span><a href="../index.html#projects">← Return to all projects</a></footer>
+  </main>
+  <script src="project-pages.js"></script>
+</body>
+</html>

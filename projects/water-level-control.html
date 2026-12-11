@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hybrid water-level monitoring and pump control using ESP32, SX1278 LoRa, Firebase, and an Android app.">
+  <title>Hybrid Water Level &amp; Pump Control — Shuvojit Biswas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project-pages.css">
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Shuvojit Biswas — return to portfolio">
+        <span class="brand-mark">SB</span>
+        <span class="brand-copy"><strong>Shuvojit Biswas</strong><span>FULL-STACK • ANDROID • IoT</span></span>
+      </a>
+      <a class="header-link" href="../index.html#projects">← All projects</a>
+    </div>
+  </header>
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span>/</span><span>Featured builds</span></nav>
+    <section class="project-hero">
+      <div>
+        <p class="eyebrow">PROJECT 01 — IoT + ANDROID</p>
+        <h1>Hybrid Water Level &amp; Pump Control</h1>
+        <p class="project-lead">A water-monitoring and pump-control build that brings together ultrasonic sensing, a long-range LoRa link, cloud synchronization, and an Android companion.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">Explore the build ↓</a>
+          <a class="button button-secondary" href="#technology">Tech stack</a>
+        </div>
+      </div>
+      <div class="visual-panel">
+        <svg class="project-illustration" viewBox="0 0 640 420" role="img" aria-labelledby="water-title water-desc">
+          <title id="water-title">Water monitoring and pump-control system diagram</title>
+          <desc id="water-desc">An ultrasonic sensor and ESP32 communicate over LoRa with an Arduino Nano pump controller, with Firebase and an Android app in the system.</desc>
+          <defs>
+            <linearGradient id="water-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#38BDF8" stop-opacity=".48"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".04"/></linearGradient>
+            <filter id="water-glow"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <circle cx="320" cy="205" r="118" fill="#38BDF8" opacity=".08" filter="url(#water-glow)"/>
+          <rect x="38" y="106" width="116" height="203" rx="14" fill="#111318" stroke="#52525B" stroke-width="2"/>
+          <path d="M43 213 Q67 201 91 213 T149 213 V302 H43Z" fill="url(#water-fill)"/>
+          <path d="M43 213 Q67 201 91 213 T149 213" fill="none" stroke="#38BDF8" stroke-width="3"/>
+          <path d="M77 81 Q96 63 115 81 M68 94 Q96 65 124 94" fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+          <text x="96" y="338" fill="#E4E4E7" font-size="15" font-family="JetBrains Mono" text-anchor="middle">ULTRASONIC</text>
+          <text x="96" y="359" fill="#71717A" font-size="12" font-family="JetBrains Mono" text-anchor="middle">TANK LEVEL</text>
+          <rect x="211" y="155" width="144" height="102" rx="16" fill="#18181B" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="237" cy="180" r="5" fill="#34D399"/><text x="283" y="193" fill="#F4F4F5" font-size="19" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">ESP32</text>
+          <text x="283" y="222" fill="#A1A1AA" font-size="13" font-family="JetBrains Mono" text-anchor="middle">SX1278 • 433 MHz</text>
+          <path d="M154 205 H211" stroke="#71717A" stroke-width="2" stroke-dasharray="6 7"/>
+          <path d="M365 184 Q387 205 365 227 M379 168 Q414 205 379 243" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="445" y="155" width="150" height="102" rx="16" fill="#18181B" stroke="#52525B" stroke-width="2"/>
+          <text x="520" y="191" fill="#F4F4F5" font-size="17" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">ARDUINO NANO</text>
+          <text x="520" y="219" fill="#A1A1AA" font-size="13" font-family="JetBrains Mono" text-anchor="middle">PUMP CONTROLLER</text>
+          <path d="M419 205 H445" stroke="#FACC15" stroke-width="3"/>
+          <rect x="186" y="47" width="116" height="46" rx="12" fill="#111318" stroke="#3F3F46"/>
+          <text x="244" y="76" fill="#D4D4D8" font-size="13" font-family="JetBrains Mono" text-anchor="middle">FIREBASE</text>
+          <path d="M283 155 V126 Q283 115 272 115 H244 V93" fill="none" stroke="#71717A" stroke-width="2" stroke-dasharray="5 6"/>
+          <rect x="386" y="300" width="142" height="54" rx="13" fill="#111318" stroke="#3F3F46"/>
+          <rect x="402" y="310" width="27" height="34" rx="5" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <text x="469" y="324" fill="#D4D4D8" font-size="13" font-family="JetBrains Mono" text-anchor="middle">ANDROID</text>
+          <text x="469" y="342" fill="#71717A" font-size="11" font-family="JetBrains Mono" text-anchor="middle">JETPACK COMPOSE</text>
+          <path d="M302 70 H455 Q466 70 466 81 V155" fill="none" stroke="#71717A" stroke-width="2" stroke-dasharray="5 6"/>
+        </svg>
+        <span class="visual-caption">System overview • illustrative diagram</span>
+      </div>
+    </section>
+    <section class="project-facts" aria-label="Project overview">
+      <div class="fact-card"><span class="fact-label">Project focus</span><strong>Hybrid water monitoring</strong></div>
+      <div class="fact-card"><span class="fact-label">Wireless link</span><strong>SX1278 LoRa • 433 MHz</strong></div>
+      <div class="fact-card"><span class="fact-label">Connectivity</span><strong>Firebase + local AP/WebSocket</strong></div>
+    </section>
+    <section class="detail-section" id="overview">
+      <div class="section-heading">
+        <p class="section-kicker">01 // Overview</p>
+        <h2>One system across the tank, controller, and app.</h2>
+        <p>The ESP32 uses ultrasonic sensing to monitor water level. An SX1278 radio link connects it to an Arduino Nano pump controller, while Firebase synchronization and a local AP/WebSocket mode cover connected and offline operation. The project also includes an Android app built with Jetpack Compose.</p>
+      </div>
+    </section>
+    <section class="detail-section">
+      <div class="section-heading"><p class="section-kicker">02 // System flow</p><h2>From measurement to control.</h2></div>
+      <div class="content-grid">
+        <article class="content-card"><span class="step-number">STEP_01</span><h3>Measure</h3><p>An ultrasonic sensor connected to the ESP32 provides the water-level measurement at the tank.</p></article>
+        <article class="content-card"><span class="step-number">STEP_02</span><h3>Transmit</h3><p>The SX1278 provides a 433 MHz LoRa connection between the ESP32 node and the Arduino Nano controller.</p></article>
+        <article class="content-card"><span class="step-number">STEP_03</span><h3>Connect</h3><p>Firebase synchronization, a local AP/WebSocket mode, and a Jetpack Compose app are part of the end-to-end build.</p></article>
+      </div>
+    </section>
+    <section class="detail-section detail-lower-grid" id="technology">
+      <div class="content-card"><p class="section-kicker">03 // Included capabilities</p><h2>Designed for hybrid operation.</h2><ul class="feature-list"><li>ESP32-based ultrasonic water-level sensing.</li><li>433 MHz SX1278 LoRa connection to the Arduino Nano pump controller.</li><li>Firebase synchronization and a local AP/WebSocket mode.</li><li>Android companion app built with Jetpack Compose.</li></ul></div>
+      <div class="content-card"><p class="section-kicker">04 // Technology</p><h2>Built with</h2><div class="tech-list"><span class="tech-pill">ESP32</span><span class="tech-pill">SX1278 LoRa</span><span class="tech-pill">Arduino Nano</span><span class="tech-pill">Jetpack Compose</span><span class="tech-pill">Firebase</span><span class="tech-pill">WebSocket</span></div></div>
+    </section>
+    <footer class="site-footer"><span>SHUVOJIT BISWAS • PROJECT 01</span><a href="../index.html#projects">← Return to all projects</a></footer>
+  </main>
+  <script src="project-pages.js"></script>
+</body>
+</html>
