@@ -264,6 +264,9 @@
     .contact-form-status {
       min-height: 1.5rem;
     }
+    #visitor-message-form {
+      scroll-margin-top: 6rem;
+    }
     .contact-form-status[data-state="warning"] {
       color: #fde68a;
     }
@@ -418,6 +421,14 @@
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.777 13.019H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
               <span>LinkedIn</span>
+            </a>
+
+            <a href="https://www.youtube.com/@geniustechno9345" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-[#FF0000] bg-[#FF0000] px-5 py-3.5 font-mono text-xs font-semibold text-white transition hover:border-[#CC0000] hover:bg-[#CC0000] active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/>
+              </svg>
+              <span>YouTube</span>
             </a>
           </div>
         </div>
@@ -1118,6 +1129,14 @@
               <span>Connect on LinkedIn</span>
             </a>
 
+            <a href="https://www.youtube.com/@geniustechno9345" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-[#FF0000] bg-[#FF0000] px-5 py-3.5 font-mono text-xs font-semibold text-white transition hover:border-[#CC0000] hover:bg-[#CC0000] active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/>
+              </svg>
+              <span>Visit YouTube</span>
+            </a>
+
             <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shuvojitnew24%40gmail.com"
               target="_blank" rel="noopener noreferrer" title="Compose an email in Gmail"
               aria-label="Open Gmail compose addressed to shuvojitnew24@gmail.com"
@@ -1190,6 +1209,10 @@
               LinkedIn: linkedin.com/in/shuvojitbiswas2001
             </a>
             <span class="text-zinc-700">•</span>
+            <a href="https://www.youtube.com/@geniustechno9345" target="_blank" rel="noopener noreferrer" class="transition hover:text-[#FF0000]">
+              YouTube: @geniustechno9345
+            </a>
+            <span class="text-zinc-700">•</span>
             <a href="mailto:shuvojitnew24@gmail.com" class="transition hover:text-[#EA4335]">
               Email: shuvojitnew24@gmail.com
             </a>
@@ -1202,6 +1225,16 @@
       </div>
     </footer>
   </main>
+
+  <!-- Floating Direct Message Button -->
+  <a id="floating-chat-btn" href="#visitor-message-form"
+    class="fixed right-4 bottom-4 z-[70] flex h-14 w-14 items-center justify-center rounded-full border border-zinc-700 bg-accent text-zinc-950 shadow-[0_10px_30px_rgba(250,204,21,0.28)] transition hover:-translate-y-1 hover:opacity-95 active:scale-95 sm:right-6 sm:bottom-6"
+    aria-label="Open Direct message form" title="Direct message">
+    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+      <path d="M8 9h8M8 13h5"></path>
+    </svg>
+  </a>
 
   <!-- =========================================================
        CORE JAVASCRIPT: SELF-BUILDING ENGINE, THEME PICKER & SWARM
@@ -1689,6 +1722,20 @@
             const heroSec = document.getElementById('hero');
             if (heroSec) buildSection(heroSec, true);
           }, 320);
+        });
+      }
+
+      const floatingChatBtn = document.getElementById('floating-chat-btn');
+      const chatTargetForm = document.getElementById('visitor-message-form');
+      if (floatingChatBtn && chatTargetForm) {
+        floatingChatBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          chatTargetForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          window.history.replaceState(null, '', '#visitor-message-form');
+          window.setTimeout(() => {
+            const nameInput = document.getElementById('visitor-name');
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }, 650);
         });
       }
 
