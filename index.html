@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuvojit Biswas — Full-Stack, Android & Embedded Systems Developer</title>
+  
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Code/Wireframes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            bgBase: '#09090B',
+            bgCard: '#121215',
+            bgElevated: '#18181B',
+            borderSubtle: '#27272A',
+            wireframe: '#38BDF8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent: #FACC15;
+      --accent-rgb: 250, 204, 21;
+      --accent-fg: #09090B;
+      --wireframe: #38BDF8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Dynamic Accent Utilities */
+    .bg-accent {
+      background-color: var(--accent) !important;
+      color: var(--accent-fg) !important;
+    }
+    .text-accent {
+      color: var(--accent) !important;
+    }
+    .border-accent {
+      border-color: var(--accent) !important;
+    }
+    .ring-accent {
+      --tw-ring-color: var(--accent) !important;
+    }
+    .hover-border-accent:hover {
+      border-color: var(--accent) !important;
+    }
+    .hover-bg-accent:hover {
+      background-color: var(--accent) !important;
+      color: var(--accent-fg) !important;
+    }
+    .accent-glow {
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.22);
+    }
+
+    /* Figma Selection Frame on Hero Title */
+    .figma-selection-box {
+      position: relative;
+      border: 1.5px solid #38BDF8;
+      background: rgba(56, 189, 248, 0.03);
+    }
+    .figma-handle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: #09090B;
+      border: 2px solid #38BDF8;
+      z-index: 10;
+    }
+    .figma-handle.tl { top: -5px; left: -5px; }
+    .figma-handle.tr { top: -5px; right: -5px; }
+    .figma-handle.bl { bottom: -5px; left: -5px; }
+    .figma-handle.br { bottom: -5px; right: -5px; }
+
+    /* Self-Building Block States */
+    [data-build-node] {
+      position: relative;
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Before a section builds, hide inner polished content while keeping layout dimensions intact */
+    body:not(.instant-mode) [data-build-section]:not(.is-built):not(.is-building) [data-build-node] {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    body:not(.instant-mode) [data-build-section].is-building [data-build-node]:not(.node-revealed) {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    [data-build-node].node-revealed,
+    body.instant-mode [data-build-node] {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Wireframe Ghost Overlay drawn during build */
+    .wireframe-ghost {
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid #38BDF8;
+      background: rgba(56, 189, 248, 0.045);
+      z-index: 45;
+      transition: opacity 0.45s ease;
+    }
+    .wireframe-ghost .wf-tag {
+      position: absolute;
+      top: -18px;
+      left: -1px;
+      background: #38BDF8;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .wireframe-ghost .wf-corner {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #09090B;
+      border: 1.5px solid #38BDF8;
+    }
+    .wireframe-ghost .wf-corner.tl { top: -3.5px; left: -3.5px; }
+    .wireframe-ghost .wf-corner.tr { top: -3.5px; right: -3.5px; }
+    .wireframe-ghost .wf-corner.bl { bottom: -3.5px; left: -3.5px; }
+    .wireframe-ghost .wf-corner.br { bottom: -3.5px; right: -3.5px; }
+
+    /* Multiplayer Cursors Layer */
+    #multiplayer-cursors-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .bot-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.65));
+    }
+    .bot-cursor-badge {
+      margin-left: 11px;
+      margin-top: -2px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #09090B;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    /* Blinking Typing Caret */
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: var(--accent);
+      margin-left: 2px;
+      vertical-align: -0.12em;
+      animation: blinkCaret 0.75s step-end infinite;
+    }
+    @keyframes blinkCaret {
+      50% { opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Stack Pill Hover Pulse */
+    .stack-pill {
+      transition: all 0.22s ease;
+    }
+    .stack-pill.cursor-highlight,
+    .stack-pill:hover {
+      background-color: var(--accent);
+      color: #09090B;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.25);
+    }
+
+    /* Project Card Hover */
+    .project-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px -8px rgba(var(--accent-rgb), 0.16);
+    }
+    .project-card svg .svg-accent {
+      stroke: var(--accent);
+      transition: stroke 0.25s ease;
+    }
+    .project-card svg .svg-accent-fill {
+      fill: var(--accent);
+      transition: fill 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-400 selection:text-zinc-950">
+
+  <!-- Wireframe Ghost Overlay Container (Absolute to Document) -->
+  <div id="wireframe-stage" class="pointer-events-none absolute inset-x-0 top-0 z-40 overflow-hidden" style="height: 100%;"></div>
+
+  <!-- Multiplayer Figma Cursors Overlay (Fixed Viewport) -->
+  <div id="multiplayer-cursors-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#09090B]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand Logo Badge with Circular DP Thumbnail -->
+      <a href="#top" class="group flex items-center gap-2.5 rounded-lg focus:outline-none">
+        <div class="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-accent bg-zinc-900 shadow-sm transition-transform group-hover:scale-105">
+          <img
+            src="myPic.jpeg"
+            alt="Shuvojit Biswas"
+            class="h-full w-full object-cover object-[center_35%]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="bg-accent hidden h-full w-full items-center justify-center font-display text-xs font-extrabold tracking-tight">
+            SB
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-sm font-bold tracking-tight text-zinc-100 sm:text-base">Shuvojit Biswas</span>
+          <span class="font-mono text-[10px] text-zinc-400 hidden sm:inline">v2026.4 • multiplayer_canvas</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#about" class="transition-colors hover:text-zinc-100">About</a>
+        <a href="#projects" class="transition-colors hover:text-zinc-100">Projects</a>
+        <a href="#stack" class="transition-colors hover:text-zinc-100">Stack</a>
+        <a href="#contact" class="transition-colors hover:text-zinc-100">Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Skip / Instant View Toggle -->
+        <button id="instant-toggle-btn" type="button" title="Toggle Instant View (Skip build animations)"
+          class="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/90 px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+          <span id="instant-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span id="instant-label">Live Build</span>
+        </button>
+
+        <!-- Replay Build Animation Button -->
+        <button id="replay-build-btn" type="button"
+          class="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 font-mono text-xs font-medium text-zinc-200 transition hover:border-sky-400 hover:text-sky-300 active:scale-95">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span class="hidden sm:inline">Replay Build</span>
+          <span class="sm:hidden">Replay</span>
+        </button>
+
+        <!-- Bright Accent CTA -->
+        <a href="#contact"
+          class="bg-accent rounded-lg px-3.5 py-1.5 text-xs font-bold tracking-tight transition hover:opacity-90 active:scale-95 sm:px-4 sm:py-2 sm:text-sm">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative">
+    <!-- =========================================================
+         SECTION 1: HERO SECTION
+         ========================================================= -->
+    <section id="hero" data-build-section="hero" class="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 sm:pb-24">
+      <!-- Top Status Pill -->
+      <div data-build-node data-wf-label="Frame 01 • Status_Badge" class="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-[#121215] px-3.5 py-1.5 font-mono text-xs text-zinc-300">
+        <span class="relative flex h-2 w-2">
+          <span class="bg-accent absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
+          <span class="bg-accent relative inline-flex h-2 w-2 rounded-full"></span>
+        </span>
+        <span>MCA @ MAKAUT '27 • Open to Full-Stack & Embedded Roles</span>
+      </div>
+
+      <!-- Main Hero Grid -->
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- Left 8 Columns: Massive Display Headline + Intro + CTAs -->
+        <div class="lg:col-span-8">
+          <!-- Figma Selection Bounding Box around DEVELOPER -->
+          <div data-build-node data-wf-label="Text_Layer • Display_H1" class="figma-selection-box mb-5 inline-block max-w-full px-3 py-2 sm:px-5 sm:py-3">
+            <span class="figma-handle tl"></span>
+            <span class="figma-handle tr"></span>
+            <span class="figma-handle bl"></span>
+            <span class="figma-handle br"></span>
+            <span class="absolute -top-5 left-0 bg-[#38BDF8] px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-950">
+              H1 • SpaceGrotesk_800
+            </span>
+            <h1 data-type-text="DEVELOPER" class="font-display text-5xl font-extrabold tracking-tighter text-white sm:text-7xl md:text-8xl leading-none">
+              DEVELOPER
+            </h1>
+          </div>
+
+          <!-- Sub-headline with Bright Accent Badge -->
+          <div data-build-node data-wf-label="Group • Subheadline" class="mb-5 flex flex-wrap items-center gap-3">
+            <h2 class="font-display text-2xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+              Hello, I'm
+              <span class="bg-accent inline-block rounded-lg px-3 py-0.5 font-extrabold tracking-tight shadow-sm">
+                SHUVOJIT.
+              </span>
+            </h2>
+          </div>
+
+          <!-- Punchy Bio -->
+          <p data-build-node data-wf-label="Text_Block • Bio_Copy" data-type-speed="fast"
+            class="mb-8 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            I build full-stack web apps, Android experiences, and hybrid IoT hardware systems. When the code's done, I wire up <span class="font-mono text-zinc-100 underline decoration-zinc-600 underline-offset-4">ESP32 &amp; LoRa</span> boards for fun. Pursuing an <strong class="text-white font-semibold">MCA at MAKAUT (2025–2027)</strong> with BCA (IGNOU) &amp; BA degrees, bridging custom PCBs and cloud backends into resilient end-to-end products.
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div data-build-node data-wf-label="AutoLayout • Hero_CTAs" class="flex flex-wrap items-center gap-3.5">
+            <a href="#projects"
+              class="bg-accent accent-glow inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold tracking-tight transition hover:opacity-95 active:scale-95 sm:text-base">
+              <span>View My Work</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="https://github.com/shuvojit566" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-zinc-700 bg-[#121215] px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-900 active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub @shuvojit566</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/shuvojitbiswas2001" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-zinc-700 bg-[#121215] px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-900 active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.777 13.019H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 4 Columns: Profile Avatar Card + Interactive Figma Inspector Panel -->
+        <div class="lg:col-span-4 flex flex-col gap-5">
+          <!-- Prominent Figma-Framed Profile DP Card -->
+          <div data-build-node data-wf-label="Component • Profile_DP" class="relative rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div class="flex flex-col items-center text-center">
+              <!-- Figma Wireframe Bounding Box around 240x240 DP -->
+              <div class="figma-selection-box relative mb-4 p-2">
+                <span class="figma-handle tl"></span>
+                <span class="figma-handle tr"></span>
+                <span class="figma-handle bl"></span>
+                <span class="figma-handle br"></span>
+                <span class="absolute -top-5 left-0 bg-[#38BDF8] px-1.5 py-0.5 font-mono text-[10px] font-bold text-zinc-950">
+                 
+                </span>
+
+                <!-- Circular Accent-Ringed Display Picture -->
+                <div class="relative h-60 w-60 overflow-hidden rounded-full border-[3px] border-accent bg-zinc-950 shadow-xl accent-glow">
+                  <img
+                    src="myPic.jpeg"
+                    alt="Shuvojit Biswas — Full-Stack, Android & Embedded Systems Developer"
+                    class="h-full w-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-105"
+                    onerror="this.onerror=null; this.src='https://placehold.co/240x240/121215/FACC15?text=SB';"
+                  />
+                </div>
+
+                <!-- Online Status Indicator -->
+                <span title="Available for opportunities" class="bg-accent absolute bottom-3 right-3 h-4 w-4 rounded-full border-[3px] border-[#121215] shadow"></span>
+              </div>
+
+              <!-- Profile Name, Role & Location -->
+              <div class="w-full">
+                <div class="font-display text-xl font-bold text-white">Shuvojit Biswas</div>
+                <div class="mt-0.5 font-mono text-xs text-zinc-400">Full-Stack • Android • IoT Engineer</div>
+                <div class="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                  <svg class="h-3 w-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>Krishnanagar, West Bengal, IN</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Figma Cursor Badge -->
+            <div class="pointer-events-none absolute -bottom-3 right-4 flex items-center">
+              <svg class="h-4 w-4 -mr-1 -mt-2 text-accent drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z"/>
+              </svg>
+              <span class="bg-accent rounded-full px-2.5 py-0.5 font-mono text-[10px] font-extrabold shadow-md">
+                Shuvojit • DEV
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Figma Inspector / Color & Layer Panel -->
+          <div id="figma-inspector-panel" data-build-node data-wf-label="Panel • Figma_Inspector" class="rounded-2xl border border-zinc-800 bg-[#121215] p-4 shadow-xl">
+            <div class="mb-3 flex items-center justify-between border-b border-zinc-800 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+                <span class="font-mono text-xs font-bold tracking-wider text-zinc-200 uppercase">Design Inspector</span>
+              </div>
+              <span class="font-mono text-[10px] text-zinc-500">live_tokens.json</span>
+            </div>
+
+            <!-- Live Layer Tree -->
+            <div class="mb-4 space-y-1 rounded-xl border border-zinc-800/80 bg-[#09090B] p-2.5 font-mono text-[11px]">
+              <div class="flex items-center justify-between rounded bg-sky-500/10 px-2 py-1 text-sky-300">
+                <span>▼ # Portfolio_Canvas</span>
+                <span class="text-[10px] text-sky-400/80">1140w</span>
+              </div>
+              <div class="flex items-center justify-between pl-4 pr-2 py-0.5 text-zinc-400">
+                <span>├── T Hero_Headline</span>
+                <span class="text-[10px] text-zinc-600">800</span>
+              </div>
+              <div class="flex items-center justify-between pl-4 pr-2 py-0.5 text-zinc-400">
+                <span>├── ❖ IoT_Schematics [6]</span>
+                <span class="text-[10px] text-zinc-600">SVG</span>
+              </div>
+              <div class="flex items-center justify-between pl-4 pr-2 py-0.5 text-zinc-400">
+                <span>└── ✦ Cursor_Swarm</span>
+                <span class="text-[10px] text-zinc-600">500pts</span>
+              </div>
+            </div>
+
+            <!-- Interactive Brand Accent Color Picker -->
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <span class="font-mono text-[11px] font-semibold text-zinc-300">Brand Accent Fill</span>
+                <span id="active-hex-label" class="font-mono text-[11px] font-bold text-accent">#FACC15</span>
+              </div>
+              <div id="accent-swatches" class="grid grid-cols-4 gap-2">
+                <button type="button" data-color="#FACC15" data-rgb="250, 204, 21" data-name="Yellow"
+                  class="accent-swatch group flex flex-col items-center gap-1 rounded-lg border-2 border-white bg-zinc-900 p-2 transition active:scale-95"
+                  aria-label="Electric Yellow Accent">
+                  <span class="h-5 w-5 rounded-full bg-[#FACC15] shadow-inner"></span>
+                  <span class="font-mono text-[10px] text-zinc-300">Yellow</span>
+                </button>
+                <button type="button" data-color="#38BDF8" data-rgb="56, 189, 248" data-name="Cyan"
+                  class="accent-swatch group flex flex-col items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 p-2 transition hover:border-zinc-600 active:scale-95"
+                  aria-label="Electric Cyan Accent">
+                  <span class="h-5 w-5 rounded-full bg-[#38BDF8] shadow-inner"></span>
+                  <span class="font-mono text-[10px] text-zinc-300">Cyan</span>
+                </button>
+                <button type="button" data-color="#34D399" data-rgb="52, 211, 153" data-name="Emerald"
+                  class="accent-swatch group flex flex-col items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 p-2 transition hover:border-zinc-600 active:scale-95"
+                  aria-label="Emerald Accent">
+                  <span class="h-5 w-5 rounded-full bg-[#34D399] shadow-inner"></span>
+                  <span class="font-mono text-[10px] text-zinc-300">Emerald</span>
+                </button>
+                <button type="button" data-color="#FB7185" data-rgb="251, 113, 133" data-name="Coral"
+                  class="accent-swatch group flex flex-col items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 p-2 transition hover:border-zinc-600 active:scale-95"
+                  aria-label="Coral Accent">
+                  <span class="h-5 w-5 rounded-full bg-[#FB7185] shadow-inner"></span>
+                  <span class="font-mono text-[10px] text-zinc-300">Coral</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Stats Row (3 Bold Metric Blocks) -->
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div data-build-node data-wf-label="Metric_01 • 366x108" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6 transition hover:border-zinc-700">
+          <div class="font-display text-4xl font-extrabold tracking-tight text-accent sm:text-5xl">10+</div>
+          <div class="mt-1.5 font-mono text-xs font-medium text-zinc-300 sm:text-sm">End-to-End IoT &amp; Web Projects</div>
+        </div>
+        <div data-build-node data-wf-label="Metric_02 • 366x108" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6 transition hover:border-zinc-700">
+          <div class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">MCA '27</div>
+          <div class="mt-1.5 font-mono text-xs font-medium text-zinc-300 sm:text-sm">MAKAUT • Full-Stack &amp; Embedded</div>
+        </div>
+        <div data-build-node data-wf-label="Metric_03 • 366x108" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6 transition hover:border-zinc-700">
+          <div class="font-display text-4xl font-extrabold tracking-tight text-accent sm:text-5xl">2026</div>
+          <div class="mt-1.5 font-mono text-xs font-medium text-zinc-300 sm:text-sm">Hardware + Cloud + Mobile</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: HOW I GOT HERE (ABOUT & JOURNEY)
+         ========================================================= -->
+    <section id="about" data-build-section="about" class="border-t border-zinc-800/80 bg-[#09090B]/60 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <!-- Left Column: Engineering Philosophy & Background -->
+          <div class="lg:col-span-5">
+            <div data-build-node data-wf-label="Section_Tag • 02" class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+              02 // Engineering Journey
+            </div>
+            <h2 data-build-node data-wf-label="Heading_H2 • Journey" data-type-text="HOW I GOT HERE" class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              HOW I GOT HERE
+            </h2>
+            <p data-build-node data-wf-label="Copy • Philosophy" class="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              Currently pursuing my <span class="font-semibold text-white">MCA at MAKAUT</span> after completing my <span class="font-semibold text-white">BCA from IGNOU</span>, I specialize in systems where physical hardware meets responsive cloud and mobile software.
+            </p>
+            <p data-build-node data-wf-label="Copy • Architecture" class="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              Whether designing hybrid online/offline IoT architectures over 433MHz LoRa and WebSockets, assembling custom 24S lithium EV battery packs, or shipping role-based web ERPs, I care deeply about fault-tolerant engineering and crisp, intuitive UI/UX.
+            </p>
+
+            <!-- Mini Hardware-to-Cloud Pill Badge -->
+            <div data-build-node data-wf-label="Badge • Stack_Bridge" class="mt-6 inline-flex flex-wrap items-center gap-2 rounded-xl border border-zinc-800 bg-[#121215] p-3 font-mono text-xs text-zinc-300">
+              <span class="text-accent font-bold">PCB / MCU</span>
+              <span class="text-zinc-600">→</span>
+              <span>LoRa / Wi-Fi</span>
+              <span class="text-zinc-600">→</span>
+              <span>Cloud / API</span>
+              <span class="text-zinc-600">→</span>
+              <span class="text-accent font-bold">Android / Web</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 4-Row Year Timeline -->
+          <div class="lg:col-span-7">
+            <div class="space-y-4">
+              <!-- 2023 -->
+              <div data-build-node data-wf-label="Timeline_Row • 2023" class="group rounded-2xl border border-zinc-800 bg-[#121215] p-5 transition hover:border-zinc-700">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-5">
+                  <span class="bg-accent inline-flex w-fit shrink-0 items-center rounded-lg px-3 py-1 font-mono text-sm font-extrabold">
+                    2023
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white sm:text-lg">BCA Graduation &amp; Full-Stack Foundations</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-zinc-400">
+                      Completed BCA (IGNOU) &amp; started building full-stack web applications, relational database schemas, and RESTful backend architectures.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2024 -->
+              <div data-build-node data-wf-label="Timeline_Row • 2024" class="group rounded-2xl border border-zinc-800 bg-[#121215] p-5 transition hover:border-zinc-700">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-5">
+                  <span class="bg-accent inline-flex w-fit shrink-0 items-center rounded-lg px-3 py-1 font-mono text-sm font-extrabold">
+                    2024
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white sm:text-lg">Commercial ERP &amp; RFID Automation</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-zinc-400">
+                      Built commercial Inventory Management System (React, Node.js, Express, MongoDB) &amp; RFID Smart Attendance System with automated cloud logging.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2025 -->
+              <div data-build-node data-wf-label="Timeline_Row • 2025" class="group rounded-2xl border border-zinc-800 bg-[#121215] p-5 transition hover:border-zinc-700">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-5">
+                  <span class="bg-accent inline-flex w-fit shrink-0 items-center rounded-lg px-3 py-1 font-mono text-sm font-extrabold">
+                    2025
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white sm:text-lg">MCA at MAKAUT &amp; Safety Hardware</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-zinc-400">
+                      Joined MCA at MAKAUT; engineered ESP32 Earthquake Detection &amp; Alert System and Vehicle Management prototypes with real-time telemetry.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2026 -->
+              <div data-build-node data-wf-label="Timeline_Row • 2026" class="group rounded-2xl border border-zinc-800 bg-[#121215] p-5 transition hover:border-zinc-700">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-5">
+                  <span class="bg-accent inline-flex w-fit shrink-0 items-center rounded-lg px-3 py-1 font-mono text-sm font-extrabold">
+                    2026
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white sm:text-lg">Hybrid LoRa IoT, Android &amp; GATE CS 2027</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-zinc-400">
+                      Architected Hybrid Water Level Monitoring &amp; Pump Control System (ESP32, SX1278 LoRa, Firebase, Jetpack Compose) &amp; preparing for GATE CS 2027.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: THINGS I'VE SHIPPED (6 PROJECT CARDS)
+         ========================================================= -->
+    <section id="projects" data-build-section="projects" class="border-t border-zinc-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <!-- Section Header -->
+        <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div data-build-node data-wf-label="Section_Tag • 03" class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+              03 // Featured Builds
+            </div>
+            <h2 data-build-node data-wf-label="Heading_H2 • Projects" data-type-text="THINGS I'VE SHIPPED" class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+              THINGS I'VE SHIPPED
+            </h2>
+            <p data-build-node data-wf-label="Subtitle • Projects" class="mt-2.5 text-sm text-zinc-400 sm:text-base">
+              Software &amp; hardware systems built from circuit board to cloud.
+            </p>
+          </div>
+          <a data-build-node data-wf-label="Link • GitHub_All" href="https://github.com/shuvojit566" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800 bg-[#121215] px-4 py-2.5 font-mono text-xs font-semibold text-zinc-200 transition hover:border-accent sm:self-auto">
+            <span>Explore Repositories</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- 3-Column Responsive Grid of 6 Project Cards -->
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          
+          <!-- Project 1: HYBRID WATER LEVEL & PUMP CONTROL -->
+          <article data-build-node data-wf-label="Card_01 • LoRa_Water" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Custom SVG Schematic: Ultrasonic + LoRa + Pump Relay -->
+              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
+                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Tank -->
+                  <rect x="20" y="20" width="54" height="72" rx="4" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <path d="M22 56 Q35 51 47 56 T72 56 L72 90 L22 90 Z" class="svg-accent-fill" fill-opacity="0.22"/>
+                  <line x1="22" y1="56" x2="72" y2="56" class="svg-accent" stroke-width="1.8"/>
+                  <!-- Ultrasonic Waves -->
+                  <path d="M41 28 Q47 33 53 28" class="svg-accent" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M38 35 Q47 41 56 35" class="svg-accent" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- ESP32 + LoRa Link -->
+                  <rect x="104" y="34" width="64" height="42" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <text x="136" y="53" text-anchor="middle" fill="#F4F4F5" font-family="JetBrains Mono" font-size="8" font-weight="700">ESP32</text>
+                  <text x="136" y="65" text-anchor="middle" class="svg-accent-fill" font-family="JetBrains Mono" font-size="7">SX1278 433M</text>
+                  <line x1="74" y1="55" x2="104" y2="55" stroke="#71717A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <!-- Wireless Arcs -->
+                  <path d="M176 47 C183 51 183 59 176 63" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M182 42 C192 49 192 61 182 68" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
+                  <!-- Pump Controller Node -->
+                  <rect x="202" y="34" width="58" height="42" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <circle cx="231" cy="50" r="7" class="svg-accent" stroke-width="1.6"/>
+                  <text x="231" y="68" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="7">PUMP RELAY</text>
+                </svg>
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  IoT + Android
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">433MHz • WS</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                HYBRID WATER LEVEL &amp; PUMP CONTROL
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                ESP32 ultrasonic sensing + 433MHz SX1278 LoRa link to Arduino Nano pump controller, Firebase sync, offline AP/WebSocket mode, and Kotlin Jetpack Compose app.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">ESP32</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">SX1278 LoRa</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Jetpack Compose</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Firebase</span>
+            </div>
+          </article>
+
+          <!-- Project 2: COMMERCIAL INVENTORY & BILLING SYSTEM -->
+          <article data-build-node data-wf-label="Card_02 • FullStack_ERP" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Custom SVG Schematic: ERP Dashboard + Ledger + Invoice -->
+              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
+                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Main Window -->
+                  <rect x="24" y="16" width="150" height="78" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <line x1="24" y1="30" x2="174" y2="30" stroke="#3F3F46" stroke-width="1.2"/>
+                  <circle cx="34" cy="23" r="2.2" class="svg-accent-fill"/>
+                  <circle cx="42" cy="23" r="2.2" fill="#71717A"/>
+                  <!-- Revenue Bars -->
+                  <rect x="38" y="64" width="14" height="20" rx="2" fill="#3F3F46"/>
+                  <rect x="58" y="52" width="14" height="32" rx="2" fill="#71717A"/>
+                  <rect x="78" y="42" width="14" height="42" rx="2" class="svg-accent-fill"/>
+                  <rect x="98" y="48" width="14" height="36" rx="2" fill="#F4F4F5"/>
+                  <!-- Trend Line -->
+                  <polyline points="45,58 65,46 85,36 105,42" class="svg-accent" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Invoice Card -->
+                  <rect x="190" y="24" width="66" height="64" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <line x1="200" y1="38" x2="244" y2="38" class="svg-accent" stroke-width="2"/>
+                  <line x1="200" y1="49" x2="236" y2="49" stroke="#71717A" stroke-width="1.5"/>
+                  <line x1="200" y1="58" x2="242" y2="58" stroke="#71717A" stroke-width="1.5"/>
+                  <rect x="200" y="68" width="32" height="10" rx="2" class="svg-accent-fill"/>
+                </svg>
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  Full-Stack Web
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">MERN • RBAC</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                COMMERCIAL INVENTORY &amp; BILLING SYSTEM
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Role-based (Owner/Manager) ERP for an e-rickshaw dealership with partial payment tracking, printable invoices, and daily revenue analytics.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">React.js</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Node.js</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Express</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MongoDB</span>
+            </div>
+          </article>
+
+          <!-- Project 3: RFID SMART ATTENDANCE SYSTEM -->
+          <article data-build-node data-wf-label="Card_03 • RFID_Cloud" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Custom SVG Schematic: RFID Card + MFRC522 + Cloud Sheet -->
+              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
+                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- RFID Tag -->
+                  <rect x="22" y="30" width="54" height="36" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <rect x="30" y="42" width="12" height="10" rx="2" class="svg-accent-fill"/>
+                  <path d="M52 41 C56 45 56 51 52 55" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M58 37 C64 43 64 53 58 59" class="svg-accent" stroke-width="1.6" stroke-linecap="round"/>
+                  <!-- ESP32 Reader -->
+                  <rect x="108" y="26" width="64" height="58" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <rect x="118" y="35" width="44" height="18" rx="2" stroke="#71717A" stroke-width="1.2"/>
+                  <text x="140" y="47" text-anchor="middle" class="svg-accent-fill" font-family="JetBrains Mono" font-size="7.5" font-weight="700">UID: OK</text>
+                  <text x="140" y="71" text-anchor="middle" fill="#F4F4F5" font-family="JetBrains Mono" font-size="7.5">MFRC522</text>
+                  <line x1="76" y1="48" x2="108" y2="48" stroke="#71717A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <!-- Sheets Grid -->
+                  <rect x="200" y="26" width="58" height="58" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <line x1="200" y1="42" x2="258" y2="42" stroke="#3F3F46" stroke-width="1.3"/>
+                  <line x1="200" y1="58" x2="258" y2="58" stroke="#3F3F46" stroke-width="1.3"/>
+                  <line x1="224" y1="26" x2="224" y2="84" stroke="#3F3F46" stroke-width="1.3"/>
+                  <circle cx="241" cy="50" r="3" class="svg-accent-fill"/>
+                  <line x1="172" y1="55" x2="200" y2="55" class="svg-accent" stroke-width="1.6"/>
+                </svg>
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  Embedded + Cloud
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">NTP • SPI</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                RFID SMART ATTENDANCE SYSTEM
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                ESP32 + MFRC522 RFID reader with OLED display, NTP time sync, and automated subject-wise logging to Google Sheets via Apps Script.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">ESP32</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MFRC522</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">OLED I2C</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Apps Script</span>
+            </div>
+          </article>
+
+          <!-- Project 4: EARTHQUAKE DETECTION & ALERT SYSTEM -->
+          <article data-build-node data-wf-label="Card_04 • Seismic_IoT" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Hackathon photos -->
+              <div class="mb-4 grid grid-cols-2 gap-2 overflow-hidden rounded-xl">
+                <img
+                  src="hackathonPic3.jpeg"
+                  alt="Presenting the earthquake detection system and award at the hackathon"
+                  class="col-span-2 h-44 w-full rounded-xl border border-zinc-800/90 object-cover object-[center_35%]"
+                  loading="lazy"
+                />
+                <img
+                  src="hackathonPic1.jpeg"
+                  alt="Hackathon appreciation trophy"
+                  class="h-24 w-full rounded-lg border border-zinc-800/90 object-cover"
+                  loading="lazy"
+                />
+                <img
+                  src="hackathonPic2.jpeg"
+                  alt="Earthquake detection project demonstration setup"
+                  class="h-24 w-full rounded-lg border border-zinc-800/90 object-cover"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  Safety Hardware
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">IMU • Real-Time</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                EARTHQUAKE DETECTION &amp; ALERT SYSTEM
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Real-time MPU6050 seismic sensing with servo door release, automatic relay mains cutoff, siren alert, and live web/Blynk telemetry.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">ESP32</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">MPU6050</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Servo &amp; Relay</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Blynk IoT</span>
+            </div>
+          </article>
+
+          <!-- Project 5: CONVERSATIONAL AI BI DASHBOARD -->
+          <article data-build-node data-wf-label="Card_05 • AI_BI_Dash" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Custom SVG Schematic: NLP Prompt + Recharts Node Graph -->
+              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
+                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Chat Prompt Bubble -->
+                  <rect x="22" y="20" width="96" height="32" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <circle cx="36" cy="36" r="4" class="svg-accent-fill"/>
+                  <line x1="46" y1="33" x2="104" y2="33" stroke="#A1A1AA" stroke-width="1.6"/>
+                  <line x1="46" y1="40" x2="88" y2="40" stroke="#71717A" stroke-width="1.6"/>
+                  <!-- Socket Stream -->
+                  <path d="M70 52 L70 72 L128 72" class="svg-accent" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <!-- BI Visualization Card -->
+                  <rect x="132" y="20" width="126" height="72" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <circle cx="164" cy="56" r="18" stroke="#3F3F46" stroke-width="5"/>
+                  <path d="M164 38 A18 18 0 0 1 181 62" class="svg-accent" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="196" y1="42" x2="242" y2="42" stroke="#F4F4F5" stroke-width="2"/>
+                  <line x1="196" y1="54" x2="234" y2="54" class="svg-accent" stroke-width="2"/>
+                  <line x1="196" y1="66" x2="240" y2="66" stroke="#71717A" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  AI + Analytics
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">NLP • Socket.IO</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                CONVERSATIONAL AI BI DASHBOARD
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Hackathon prototype enabling natural-language business intelligence queries with interactive Recharts visualizations and real-time Socket.IO updates.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">React</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Recharts</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Socket.IO</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">LLM API</span>
+            </div>
+          </article>
+
+          <!-- Project 6: CUSTOM 24S SMART BMS & EV PACKS -->
+          <article data-build-node data-wf-label="Card_06 • EV_Power" class="project-card flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121215] p-5">
+            <div>
+              <!-- Custom SVG Schematic: 24S Cell Array + Smart BMS + BLDC Motor -->
+              <div class="mb-4 overflow-hidden rounded-xl border border-zinc-800/90 bg-[#09090B] p-3">
+                <svg viewBox="0 0 280 110" class="h-28 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Battery Pack Enclosure -->
+                  <rect x="20" y="24" width="112" height="62" rx="6" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <!-- Series Cells -->
+                  <rect x="30" y="34" width="12" height="42" rx="2" class="svg-accent-fill" fill-opacity="0.85"/>
+                  <rect x="46" y="34" width="12" height="42" rx="2" stroke="#F4F4F5" stroke-width="1.3"/>
+                  <rect x="62" y="34" width="12" height="42" rx="2" class="svg-accent-fill" fill-opacity="0.85"/>
+                  <rect x="78" y="34" width="12" height="42" rx="2" stroke="#F4F4F5" stroke-width="1.3"/>
+                  <rect x="94" y="34" width="12" height="42" rx="2" class="svg-accent-fill" fill-opacity="0.85"/>
+                  <rect x="110" y="34" width="12" height="42" rx="2" stroke="#F4F4F5" stroke-width="1.3"/>
+                  <!-- Smart BMS Telemetry -->
+                  <rect x="154" y="32" width="104" height="46" rx="5" stroke="#F4F4F5" stroke-width="1.6"/>
+                  <text x="206" y="51" text-anchor="middle" class="svg-accent-fill" font-family="JetBrains Mono" font-size="8.5" font-weight="700">24S SMART BMS</text>
+                  <text x="206" y="65" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="7.5">24V / 72V BLDC</text>
+                  <line x1="132" y1="55" x2="154" y2="55" class="svg-accent" stroke-width="2"/>
+                </svg>
+              </div>
+
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="bg-accent rounded-md px-2.5 py-0.5 font-mono text-[11px] font-extrabold">
+                  Power Electronics
+                </span>
+                <span class="font-mono text-[11px] text-zinc-500">24V–72V • Li-Ion</span>
+              </div>
+
+              <h3 class="font-display text-lg font-bold tracking-tight text-white">
+                CUSTOM 24S SMART BMS &amp; EV PACKS
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                Assembled and calibrated 24V &amp; 72V 24S lithium-ion battery packs with Smart BMS telemetry for BLDC electric vehicle drivetrains.
+              </p>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-800/80 pt-3.5 font-mono text-[11px] text-zinc-300">
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">24S Li-Ion</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Smart BMS</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">BLDC EV</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 border border-zinc-800">Telemetry</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: WHAT I BUILD WITH (TECH STACK MATRIX)
+         ========================================================= -->
+    <section id="stack" data-build-section="stack" class="border-t border-zinc-800/80 bg-[#09090B]/60 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-10">
+          <div data-build-node data-wf-label="Section_Tag • 04" class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+            04 // Capabilities &amp; Tooling
+          </div>
+          <h2 data-build-node data-wf-label="Heading_H2 • Tech_Stack" data-type-text="WHAT I BUILD WITH" class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            WHAT I BUILD WITH
+          </h2>
+          <p data-build-node data-wf-label="Subtitle • Stack" class="mt-2.5 text-sm text-zinc-400 sm:text-base">
+            From firmware registers and 3D CAD enclosures to reactive web &amp; native Android interfaces.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Category 1: Software & Mobile -->
+          <div data-build-node data-wf-label="Matrix_Row • Software" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6">
+            <div class="mb-4 flex items-center gap-2.5">
+              <span class="bg-accent h-2.5 w-2.5 rounded-full"></span>
+              <h3 class="font-mono text-xs font-bold tracking-wider text-zinc-200 uppercase sm:text-sm">Software &amp; Mobile</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">React.js</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Node.js</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Express.js</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Python</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Flask</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Kotlin</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Jetpack Compose</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">JavaScript</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">C / C++</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">MongoDB</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">SQL</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Firebase</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Embedded & Hardware -->
+          <div data-build-node data-wf-label="Matrix_Row • Embedded" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6">
+            <div class="mb-4 flex items-center gap-2.5">
+              <span class="bg-accent h-2.5 w-2.5 rounded-full"></span>
+              <h3 class="font-mono text-xs font-bold tracking-wider text-zinc-200 uppercase sm:text-sm">Embedded &amp; Hardware</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">ESP32</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">ESP8266</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Arduino Nano</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">SX1278 LoRa</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">NRF24L01</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">MFRC522 RFID</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">MPU6050</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Custom PCBs</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Smart BMS</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Design & Tools -->
+          <div data-build-node data-wf-label="Matrix_Row • Design_Tools" class="rounded-2xl border border-zinc-800 bg-[#121215] p-6">
+            <div class="mb-4 flex items-center gap-2.5">
+              <span class="bg-accent h-2.5 w-2.5 rounded-full"></span>
+              <h3 class="font-mono text-xs font-bold tracking-wider text-zinc-200 uppercase sm:text-sm">Design &amp; Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">CATIA V5 (3D CAD)</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Figma / UI-UX</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">PlatformIO</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Android Studio</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Git &amp; GitHub</span>
+              <span class="stack-pill cursor-pointer rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-zinc-200 sm:text-sm">Render</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FOOTER CTA & SIGNATURE CURSOR SWARM FINALE
+         ========================================================= -->
+    <footer id="contact" data-build-section="contact" class="border-t border-zinc-800 bg-[#09090B] pt-12 pb-12">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        
+        <!-- Interactive HTML5 Canvas Cursor Swarm Finale (~500 cursors) -->
+        <div data-build-node data-wf-label="Canvas_Swarm • 500_Cursors" class="relative mb-10 overflow-hidden rounded-3xl border border-zinc-800 bg-[#121215]">
+          <div class="absolute top-3.5 left-4 z-10 flex items-center gap-2 rounded-full border border-zinc-800 bg-[#09090B]/90 px-3 py-1 font-mono text-[11px] text-zinc-300 backdrop-blur">
+            <span class="bg-accent h-2 w-2 rounded-full animate-pulse"></span>
+            <span>Swarm Formation: <strong id="swarm-word-label" class="text-accent">SHUVOJIT</strong></span>
+          </div>
+          <div class="absolute top-3.5 right-4 z-10 hidden sm:flex items-center gap-1.5 rounded-full border border-zinc-800 bg-[#09090B]/90 px-3 py-1 font-mono text-[10px] text-zinc-400">
+            <span>Move cursor to repel • Click to morph</span>
+          </div>
+          <canvas id="swarm-canvas" class="block h-56 w-full cursor-pointer sm:h-72"></canvas>
+        </div>
+
+        <!-- Footer CTA Box -->
+        <div data-build-node data-wf-label="Footer_CTA • Connect" class="rounded-3xl border border-zinc-800 bg-[#121215] p-8 text-center sm:p-12">
+          <div class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+            05 // Ready to Collaborate
+          </div>
+          <h2 data-type-text="GOT SOMETHING TO BUILD?" class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            GOT SOMETHING TO BUILD?
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+            I take on full-stack web apps, Android builds, and custom IoT hardware prototypes. Let's collaborate.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <a href="https://github.com/shuvojit566" target="_blank" rel="noopener noreferrer"
+              class="bg-accent accent-glow inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold tracking-tight transition hover:opacity-95 active:scale-95 sm:text-base">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>Connect on GitHub (@shuvojit566)</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/shuvojitbiswas2001" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-zinc-700 bg-zinc-900 px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-accent active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.777 13.019H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+
+            <button id="copy-contact-btn" type="button"
+              class="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-5 py-3.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-accent active:scale-95 sm:text-sm">
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-contact-text">Copy Handle: shuvojit566</span>
+            </button>
+          </div>
+
+          <!-- Location & Social Metadata -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4 border-t border-zinc-800/80 pt-6 font-mono text-xs text-zinc-400">
+            <a href="https://github.com/shuvojit566" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
+              GitHub: github.com/shuvojit566
+            </a>
+            <span class="text-zinc-700">•</span>
+            <a href="https://www.linkedin.com/in/shuvojitbiswas2001" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition">
+              LinkedIn: linkedin.com/in/shuvojitbiswas2001
+            </a>
+            <span class="text-zinc-700">•</span>
+            <span>Krishnanagar, West Bengal, India</span>
+            <span class="text-zinc-700">•</span>
+            <span>© 2026 Shuvojit Biswas</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       CORE JAVASCRIPT: SELF-BUILDING ENGINE, THEME PICKER & SWARM
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. THEME / ACCENT COLOR CONTROLLER
+         --------------------------------------------------------- */
+      const root = document.documentElement;
+      const hexLabel = document.getElementById('active-hex-label');
+      const swatches = document.querySelectorAll('.accent-swatch');
+      let currentAccentColor = '#FACC15';
+
+      function applyAccentTheme(hex, rgb) {
+        currentAccentColor = hex;
+        root.style.setProperty('--accent', hex);
+        root.style.setProperty('--accent-rgb', rgb);
+        if (hexLabel) {
+          hexLabel.textContent = hex;
+        }
+        swatches.forEach((btn) => {
+          const isMatch = btn.dataset.color.toUpperCase() === hex.toUpperCase();
+          btn.classList.toggle('border-2', isMatch);
+          btn.classList.toggle('border-white', isMatch);
+          btn.classList.toggle('border-zinc-800', !isMatch);
+        });
+      }
+
+      swatches.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyAccentTheme(btn.dataset.color, btn.dataset.rgb);
+        });
+      });
+
+      /* ---------------------------------------------------------
+         2. MULTIPLAYER FIGMA CURSORS POOL (18 BOT CURSORS)
+         --------------------------------------------------------- */
+      const cursorLayer = document.getElementById('multiplayer-cursors-layer');
+      const wireframeStage = document.getElementById('wireframe-stage');
+
+      const BOT_PROFILES = [
+        { name: 'UI_Bot', color: '#38BDF8' },
+        { name: 'Hardware_Dev', color: '#FACC15' },
+        { name: 'CSS_Grid', color: '#34D399' },
+        { name: 'Firmware', color: '#FB7185' },
+        { name: 'Layout_AI', color: '#A78BFA' },
+        { name: 'Kotlin_Dev', color: '#FB923C' },
+        { name: 'LoRa_RF', color: '#22D3EE' },
+        { name: 'PCB_Router', color: '#F472B6' },
+        { name: 'AutoLayout', color: '#4ADE80' },
+        { name: 'Type_Engine', color: '#FBBF24' },
+        { name: 'Shader_X', color: '#60A5FA' },
+        { name: 'BMS_Logic', color: '#F87171' },
+        { name: 'React_DOM', color: '#2DD4BF' },
+        { name: 'SVG_Draw', color: '#C084FC' },
+        { name: 'Node_API', color: '#A3E635' },
+        { name: 'CAD_V5', color: '#38BDF8' },
+        { name: 'Token_Sync', color: '#FACC15' },
+        { name: 'Compiler', color: '#FB7185' }
+      ];
+
+      const botCursors = BOT_PROFILES.map((profile, idx) => {
+        const el = document.createElement('div');
+        el.className = 'bot-cursor';
+        el.style.opacity = '0';
+        el.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="${profile.color}" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z" stroke="#09090B" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <div class="bot-cursor-badge" style="background:${profile.color};">${profile.name}</div>
+        `;
+        cursorLayer.appendChild(el);
+
+        const startX = (idx % 2 === 0 ? -80 : window.innerWidth + 80);
+        const startY = 80 + ((idx * 53) % Math.max(300, window.innerHeight - 120));
+
+        return {
+          ...profile,
+          el,
+          x: startX,
+          y: startY,
+          targetX: startX,
+          targetY: startY,
+          active: false,
+          idlePhase: Math.random() * Math.PI * 2
+        };
+      });
+
+      // Smooth 60fps cursor interpolation loop
+      let lastCursorFrame = performance.now();
+      function updateBotCursors(now) {
+        const dt = Math.min(0.05, (now - lastCursorFrame) / 1000);
+        lastCursorFrame = now;
+
+        for (let i = 0; i < botCursors.length; i++) {
+          const c = botCursors[i];
+          if (!c.active) {
+            c.el.style.opacity = '0';
+            continue;
+          }
+          c.el.style.opacity = '1';
+          c.idlePhase += dt * 3.2;
+          const jitterX = Math.cos(c.idlePhase + i) * 3.5;
+          const jitterY = Math.sin(c.idlePhase * 1.2 + i) * 3.5;
+
+          const ease = 1 - Math.pow(0.0012, dt);
+          c.x += (c.targetX + jitterX - c.x) * ease;
+          c.y += (c.targetY + jitterY - c.y) * ease;
+
+          c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0)`;
+        }
+        requestAnimationFrame(updateBotCursors);
+      }
+      requestAnimationFrame(updateBotCursors);
+
+      /* ---------------------------------------------------------
+         3. SELF-BUILDING SECTION ORCHESTRATOR (WIREFRAMES + TYPING)
+         --------------------------------------------------------- */
+      let isInstantMode = false;
+      const builtSections = new Set();
+      let activeTimers = [];
+
+      function registerTimer(id) {
+        activeTimers.push(id);
+        return id;
+      }
+
+      function clearAllBuildTimers() {
+        activeTimers.forEach((id) => clearTimeout(id));
+        activeTimers = [];
+      }
+
+      // Helper to type out text character-by-character smoothly
+      function animateTyping(el, finalText, durationMs) {
+        if (!el || !finalText) return;
+        const totalChars = finalText.length;
+        const stepMs = Math.max(14, Math.floor(durationMs / Math.max(1, totalChars)));
+        let idx = 0;
+        el.textContent = '';
+        const caret = document.createElement('span');
+        caret.className = 'typing-caret';
+        el.appendChild(caret);
+
+        function step() {
+          if (isInstantMode) {
+            el.textContent = finalText;
+            return;
+          }
+          idx++;
+          el.textContent = finalText.slice(0, idx);
+          if (idx < totalChars) {
+            el.appendChild(caret);
+            registerTimer(setTimeout(step, stepMs));
+          }
+        }
+        registerTimer(setTimeout(step, stepMs));
+      }
+
+      // Create temporary Figma wireframe bounding box over a node
+      function spawnWireframeGhost(node, labelText) {
+        const rect = node.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return null;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
+
+        const ghost = document.createElement('div');
+        ghost.className = 'wireframe-ghost';
+        ghost.style.left = `${rect.left + scrollLeft}px`;
+        ghost.style.top = `${rect.top + scrollTop}px`;
+        ghost.style.width = `${rect.width}px`;
+        ghost.style.height = `${rect.height}px`;
+
+        const dims = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+        const tag = labelText ? `${labelText} (${dims})` : dims;
+
+        ghost.innerHTML = `
+          <span class="wf-tag">${tag}</span>
+          <span class="wf-corner tl"></span>
+          <span class="wf-corner tr"></span>
+          <span class="wf-corner bl"></span>
+          <span class="wf-corner br"></span>
+        `;
+        wireframeStage.appendChild(ghost);
+        return ghost;
+      }
+
+      function buildSection(sectionEl, isHero = false) {
+        const sectionId = sectionEl.dataset.buildSection;
+        if (!sectionId || builtSections.has(sectionId) || isInstantMode) return;
+        builtSections.add(sectionId);
+
+        sectionEl.classList.add('is-building');
+        const nodes = Array.from(sectionEl.querySelectorAll('[data-build-node]'));
+        const totalDuration = isHero ? 2600 : 2100;
+        const stagger = Math.min(180, Math.floor((totalDuration * 0.65) / Math.max(1, nodes.length)));
+
+        // Activate cursors for this build wave
+        const activeCursorCount = isHero ? 16 : 12;
+        for (let i = 0; i < botCursors.length; i++) {
+          botCursors[i].active = i < activeCursorCount;
+        }
+
+        nodes.forEach((node, idx) => {
+          const delay = idx * stagger;
+
+          registerTimer(setTimeout(() => {
+            if (isInstantMode) return;
+
+            // 1. Spawn wireframe outline
+            const ghost = spawnWireframeGhost(node, node.dataset.wfLabel);
+
+            // 2. Assign 1-2 cursors to fly to corners of this node
+            const rect = node.getBoundingClientRect();
+            const c1 = botCursors[idx % activeCursorCount];
+            const c2 = botCursors[(idx + 5) % activeCursorCount];
+
+            if (c1 && rect.width > 0) {
+              c1.targetX = Math.max(16, Math.min(window.innerWidth - 110, rect.left + 12));
+              c1.targetY = Math.max(64, Math.min(window.innerHeight - 40, rect.top + 10));
+            }
+            if (c2 && rect.width > 0) {
+              c2.targetX = Math.max(16, Math.min(window.innerWidth - 110, rect.right - 36));
+              c2.targetY = Math.max(64, Math.min(window.innerHeight - 40, rect.bottom - 14));
+            }
+
+            // 3. Reveal polished dark-mode node shortly after wireframe appears
+            registerTimer(setTimeout(() => {
+              node.classList.add('node-revealed');
+
+              // Trigger typing effect on display headers
+              const typeTargets = node.hasAttribute('data-type-text')
+                ? [node]
+                : Array.from(node.querySelectorAll('[data-type-text]'));
+
+              typeTargets.forEach((tEl) => {
+                const fullStr = tEl.dataset.typeText;
+                if (fullStr) {
+                  animateTyping(tEl, fullStr, 650);
+                }
+              });
+
+              // Fade out wireframe box
+              if (ghost) {
+                ghost.style.opacity = '0';
+                registerTimer(setTimeout(() => ghost.remove(), 450));
+              }
+            }, 340));
+          }, delay));
+        });
+
+        // Hero bonus: animated cursor clicks Cyan then back to Yellow in Inspector
+        if (isHero) {
+          registerTimer(setTimeout(() => {
+            if (isInstantMode) return;
+            const cyanBtn = document.querySelector('.accent-swatch[data-name="Cyan"]');
+            const yellowBtn = document.querySelector('.accent-swatch[data-name="Yellow"]');
+            const demoCursor = botCursors[0];
+            if (cyanBtn && demoCursor) {
+              const r = cyanBtn.getBoundingClientRect();
+              demoCursor.targetX = r.left + r.width / 2;
+              demoCursor.targetY = r.top + r.height / 2;
+              registerTimer(setTimeout(() => {
+                if (!isInstantMode) {
+                  applyAccentTheme('#38BDF8', '56, 189, 248');
+                }
+              }, 380));
+              registerTimer(setTimeout(() => {
+                if (!isInstantMode && yellowBtn) {
+                  const yr = yellowBtn.getBoundingClientRect();
+                  demoCursor.targetX = yr.left + yr.width / 2;
+                  demoCursor.targetY = yr.top + yr.height / 2;
+                  registerTimer(setTimeout(() => {
+                    if (!isInstantMode) applyAccentTheme('#FACC15', '250, 204, 21');
+                  }, 360));
+                }
+              }, 950));
+            }
+          }, 1200));
+        }
+
+        // Wrap up section build & disperse idle cursors gently
+        registerTimer(setTimeout(() => {
+          sectionEl.classList.remove('is-building');
+          sectionEl.classList.add('is-built');
+          nodes.forEach((n) => n.classList.add('node-revealed'));
+
+          botCursors.forEach((c, i) => {
+            c.targetX = i % 2 === 0 ? -120 : window.innerWidth + 120;
+            registerTimer(setTimeout(() => {
+              c.active = false;
+            }, 500));
+          });
+        }, totalDuration + 550));
+      }
+
+      // IntersectionObserver for scroll-triggered self-building sections
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !isInstantMode) {
+              const isHero = entry.target.dataset.buildSection === 'hero';
+              buildSection(entry.target, isHero);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      const allSections = document.querySelectorAll('[data-build-section]');
+      allSections.forEach((sec) => sectionObserver.observe(sec));
+
+      // Ambient Stack Pill Highlight by Cursor
+      const stackSection = document.getElementById('stack');
+      const stackPills = document.querySelectorAll('.stack-pill');
+      let stackAmbientStarted = false;
+      const stackObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !stackAmbientStarted) {
+          stackAmbientStarted = true;
+          let idx = 0;
+          setInterval(() => {
+            if (document.hidden) return;
+            stackPills.forEach((p) => p.classList.remove('cursor-highlight'));
+            const pill = stackPills[idx % stackPills.length];
+            if (pill) pill.classList.add('cursor-highlight');
+            idx++;
+          }, 1100);
+        }
+      }, { threshold: 0.3 });
+      if (stackSection) stackObserver.observe(stackSection);
+
+      /* ---------------------------------------------------------
+         4. REPLAY BUILD & INSTANT VIEW TOGGLE CONTROLS
+         --------------------------------------------------------- */
+      const replayBtn = document.getElementById('replay-build-btn');
+      const instantBtn = document.getElementById('instant-toggle-btn');
+      const instantDot = document.getElementById('instant-dot');
+      const instantLabel = document.getElementById('instant-label');
+
+      function setInstantMode(enable) {
+        isInstantMode = enable;
+        document.body.classList.toggle('instant-mode', enable);
+        if (enable) {
+          clearAllBuildTimers();
+          wireframeStage.innerHTML = '';
+          botCursors.forEach((c) => (c.active = false));
+          document.querySelectorAll('[data-type-text]').forEach((el) => {
+            el.textContent = el.dataset.typeText;
+          });
+          document.querySelectorAll('[data-build-node]').forEach((n) => n.classList.add('node-revealed'));
+          instantDot.className = 'h-2 w-2 rounded-full bg-amber-400';
+          instantLabel.textContent = 'Instant View';
+        } else {
+          instantDot.className = 'h-2 w-2 rounded-full bg-emerald-400';
+          instantLabel.textContent = 'Live Build';
+        }
+      }
+
+      if (instantBtn) {
+        instantBtn.addEventListener('click', () => {
+          setInstantMode(!isInstantMode);
+        });
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          setInstantMode(false);
+          clearAllBuildTimers();
+          wireframeStage.innerHTML = '';
+          builtSections.clear();
+
+          allSections.forEach((sec) => {
+            sec.classList.remove('is-built', 'is-building');
+            sec.querySelectorAll('[data-build-node]').forEach((n) => n.classList.remove('node-revealed'));
+          });
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => {
+            const heroSec = document.getElementById('hero');
+            if (heroSec) buildSection(heroSec, true);
+          }, 320);
+        });
+      }
+
+      // Copy GitHub Handle Helper (using execCommand for iframe safety)
+      const copyBtn = document.getElementById('copy-contact-btn');
+      const copyText = document.getElementById('copy-contact-text');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = 'https://github.com/shuvojit566';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyText.textContent = 'Copied GitHub URL!';
+            setTimeout(() => {
+              copyText.textContent = 'Copy Handle: shuvojit566';
+            }, 2200);
+          } catch (e) {
+            copyText.textContent = 'github.com/shuvojit566';
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         5. SIGNATURE CURSOR SWARM FINALE (~500 FIGMA CURSORS)
+         --------------------------------------------------------- */
+      const swarmCanvas = document.getElementById('swarm-canvas');
+      const swarmWordLabel = document.getElementById('swarm-word-label');
+
+      if (swarmCanvas) {
+        const ctx = swarmCanvas.getContext('2d');
+        const PARTICLE_COUNT = 500;
+        const FORMATIONS = ['SHUVOJIT', '❤️', 'BUILD', 'CONNECT'];
+        const SWARM_PALETTE = ['#FACC15', '#38BDF8', '#34D399', '#FB7185', '#A78BFA', '#F4F4F5'];
+
+        let formationIndex = 0;
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let pointer = { x: -9999, y: -9999, active: false };
+
+        // Create 500 particle cursors
+        const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+          x: Math.random() * 800,
+          y: Math.random() * 260,
+          vx: 0,
+          vy: 0,
+          tx: 400,
+          ty: 130,
+          color: SWARM_PALETTE[i % SWARM_PALETTE.length],
+          size: 4.5 + (i % 3) * 0.9,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        function sampleFormationPoints(label) {
+          const off = document.createElement('canvas');
+          off.width = width;
+          off.height = height;
+          const octx = off.getContext('2d');
+
+          octx.clearRect(0, 0, width, height);
+          octx.fillStyle = '#FFFFFF';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+
+          if (label === '❤️') {
+            // Draw crisp geometric heart path for dense particle sampling
+            const cx = width / 2;
+            const cy = height / 2 + 6;
+            const scale = Math.min(width, height) * 0.024;
+            octx.beginPath();
+            for (let t = 0; t <= Math.PI * 2; t += 0.02) {
+              const hx = 16 * Math.pow(Math.sin(t), 3);
+              const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+              const px = cx + hx * scale;
+              const py = cy + hy * scale;
+              if (t === 0) octx.moveTo(px, py);
+              else octx.lineTo(px, py);
+            }
+            octx.closePath();
+            octx.fill();
+          } else {
+            const fontSize = Math.min(Math.floor(width / (label.length * 0.72)), Math.floor(height * 0.54));
+            octx.font = `800 ${Math.max(36, fontSize)}px "Space Grotesk", sans-serif`;
+            octx.fillText(label, width / 2, height / 2 + 6);
+          }
+
+          const imgData = octx.getImageData(0, 0, width, height).data;
+          const candidates = [];
+          const step = width < 520 ? 4 : 5;
+
+          for (let y = 0; y < height; y += step) {
+            for (let x = 0; x < width; x += step) {
+              const alpha = imgData[(y * width + x) * 4 + 3];
+              if (alpha > 128) {
+                candidates.push({ x, y });
+              }
+            }
+          }
+
+          if (candidates.length === 0) return;
+
+          // Shuffle candidates deterministically-ish and assign to 500 particles
+          for (let i = candidates.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = candidates[i];
+            candidates[i] = candidates[j];
+            candidates[j] = tmp;
+          }
+
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const pt = candidates[i % candidates.length];
+            particles[i].tx = pt.x + (Math.random() - 0.5) * 2.5;
+            particles[i].ty = pt.y + (Math.random() - 0.5) * 2.5;
+          }
+        }
+
+        function resizeSwarmCanvas() {
+          const rect = swarmCanvas.getBoundingClientRect();
+          width = Math.max(280, Math.floor(rect.width));
+          height = Math.max(180, Math.floor(rect.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          swarmCanvas.width = width * dpr;
+          swarmCanvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          sampleFormationPoints(FORMATIONS[formationIndex]);
+        }
+
+        function nextFormation() {
+          formationIndex = (formationIndex + 1) % FORMATIONS.length;
+          const nextLabel = FORMATIONS[formationIndex];
+          if (swarmWordLabel) {
+            swarmWordLabel.textContent = nextLabel === '❤️' ? 'HEART (LOVE CODE)' : nextLabel;
+          }
+          sampleFormationPoints(nextLabel);
+        }
+
+        // Mouse & Touch Repulsion + Click to Morph
+        function updatePointerFromEvent(clientX, clientY) {
+          const rect = swarmCanvas.getBoundingClientRect();
+          pointer.x = clientX - rect.left;
+          pointer.y = clientY - rect.top;
+          pointer.active = true;
+        }
+
+        swarmCanvas.addEventListener('mousemove', (e) => updatePointerFromEvent(e.clientX, e.clientY));
+        swarmCanvas.addEventListener('mouseleave', () => { pointer.active = false; });
+        swarmCanvas.addEventListener('click', nextFormation);
+
+        swarmCanvas.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) updatePointerFromEvent(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        swarmCanvas.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) updatePointerFromEvent(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        swarmCanvas.addEventListener('touchend', () => { pointer.active = false; });
+
+        // Cycle formations every 3.6 seconds
+        setInterval(() => {
+          if (!document.hidden) nextFormation();
+        }, 3600);
+
+        // Render loop for 500 tiny Figma arrow cursors
+        function renderSwarm(now) {
+          ctx.clearRect(0, 0, width, height);
+          const t = now * 0.002;
+
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const p = particles[i];
+
+            // Spring force toward formation target
+            const floatX = Math.cos(t + p.phase) * 1.4;
+            const floatY = Math.sin(t * 1.1 + p.phase) * 1.4;
+            const dx = (p.tx + floatX) - p.x;
+            const dy = (p.ty + floatY) - p.y;
+
+            p.vx += dx * 0.055;
+            p.vy += dy * 0.055;
+
+            // Gentle pointer repulsion
+            if (pointer.active) {
+              const mdx = p.x - pointer.x;
+              const mdy = p.y - pointer.y;
+              const distSq = mdx * mdx + mdy * mdy;
+              const radius = 78;
+              if (distSq < radius * radius && distSq > 0.1) {
+                const dist = Math.sqrt(distSq);
+                const force = (1 - dist / radius) * 4.2;
+                p.vx += (mdx / dist) * force;
+                p.vy += (mdy / dist) * force;
+              }
+            }
+
+            // Damping
+            p.vx *= 0.82;
+            p.vy *= 0.82;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // Draw mini Figma cursor triangle
+            const s = p.size;
+            ctx.fillStyle = p.color === '#FACC15' ? currentAccentColor : p.color;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + s * 1.35, p.y + s * 0.65);
+            ctx.lineTo(p.x + s * 0.72, p.y + s * 0.88);
+            ctx.lineTo(p.x + s * 0.48, p.y + s * 1.45);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          requestAnimationFrame(renderSwarm);
+        }
+
+        window.addEventListener('resize', resizeSwarmCanvas);
+        window.addEventListener('load', () => {
+          resizeSwarmCanvas();
+          requestAnimationFrame(renderSwarm);
+        });
+        // Immediate init fallback if already loaded
+        resizeSwarmCanvas();
+        requestAnimationFrame(renderSwarm);
+      }
+
+      // Kick off Hero self-build immediately on DOM ready
+      const heroSection = document.getElementById('hero');
+      if (heroSection) {
+        setTimeout(() => buildSection(heroSection, true), 120);
+      }
+    })();
+  </script>
+</body>
+</html>
